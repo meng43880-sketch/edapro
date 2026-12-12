@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "demo",
+  "products": [
+    {"id": "yogurt-natural-800", "name": "Йогурт натуральный 3,2%", "brand": "Учебная марка", "package": "0,8 кг"},
+    {"id": "yogurt-natural-5x80", "name": "Йогурт натуральный 3,2%", "brand": "Учебная марка", "package": "5×80 г"}
+  ],
+  "offers": [
+    {
+      "product_id": "yogurt-natural-800", "retailer": "Пятёрочка", "sku": "DEMO-P800",
+      "context": {"city": "Москва", "location_kind": "zone", "location": "demo-centre", "channel": "delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "129,90", "availability": "in_stock",
+      "promotion": {"price_rub": "89,90", "conditions": "При покупке двух упаковок по карте лояльности", "valid_until": "2026-12-02T00:00:00+03:00"}
+    },
+    {
+      "product_id": "yogurt-natural-800", "retailer": "Магнит", "sku": "DEMO-M800",
+      "context": {"city": "Москва", "location_kind": "zone", "location": "demo-centre", "channel": "delivery"},
+      "observed_at": "2026-12-01T10:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "119.99", "availability": "in_stock"
+    },
+    {
+      "product_id": "yogurt-natural-800", "retailer": "Перекрёсток", "sku": "DEMO-X800",
+      "context": {"city": "Москва", "location_kind": "zone", "location": "demo-centre", "channel": "delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "catalog", "price_rub": 45, "availability": "unknown"
+    },
+    {
+      "product_id": "yogurt-natural-800", "retailer": "ВкусВилл", "sku": "DEMO-V800",
+      "context": {"city": "Москва", "location_kind": "zone", "location": "demo-east", "channel": "delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": 55, "availability": "in_stock"
+    },
+    {
+      "product_id": "yogurt-natural-5x80", "retailer": "Магнит", "sku": "DEMO-M5X80",
+      "context": {"city": "Москва", "location_kind": "zone", "location": "demo-centre", "channel": "delivery"},
+      "observed_at": "2026-12-01T11:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": 79, "availability": "in_stock"
+    }
+  ]
+}

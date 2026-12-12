@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sources": [
+    {"provider":"vkusvill","query":"филе грудки цыпленка"},
+    {"provider":"vkusvill","query":"рис длиннозерный"},
+    {"provider":"vkusvill","query":"яйцо куриное С1"},
+    {"provider":"vkusvill","query":"морковь свежая"},
+    {"provider":"vkusvill","query":"лук репчатый"},
+    {"provider":"vkusvill","query":"масло подсолнечное"},
+    {"provider":"vkusvill","query":"чечевица красная"},
+    {"provider":"vkusvill","query":"шампиньоны свежие"},
+    {"provider":"vkusvill","query":"картофель мытый"},
+    {"provider":"vkusvill","query":"фасоль белая"},
+    {"provider":"vkusvill","query":"макароны пенне"},
+    {"provider":"vkusvill","query":"томаты в собственном соку"}
+  ]
+}

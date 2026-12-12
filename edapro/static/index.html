@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f7">
+  <title>ЕдаПро · Ужины и покупки</title>
+  <link rel="stylesheet" href="/static/menu.css">
+  <link rel="stylesheet" href="/static/ref-home.css">
+  <link rel="stylesheet" href="/static/ref-pantry.css">
+  <link rel="stylesheet" href="/static/foodie.css">
+  <link rel="stylesheet" href="/static/new-icons.css">
+  <link rel="stylesheet" href="/static/new-planner.css">
+  <link rel="stylesheet" href="/static/new-dialogs.css">
+  <link rel="stylesheet" href="/static/prices.css">
+  <script src="/static/menu-storage.js" defer></script>
+  <script src="/static/menu.js" defer></script>
+  <script src="/static/library.js" defer></script>
+  <script src="/static/prices.js" defer></script>
+  <script src="/static/personal.js" defer></script>
+  <script src="/static/ref-home.js" defer></script>
+  <script src="/static/ref-pantry.js" defer></script>
+  <script src="/static/foodie.js" defer></script>
+</head>
+<body data-view="home">
+  <a class="skip-link" id="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="site-bar layout">
+      <a class="brand" href="#home" aria-label="ЕдаПро, главная">
+        <span class="brand-mark"><img class="icon" src="/static/icon-ui-chef-hat.webp" alt="" aria-hidden="true"></span>
+        ЕдаПро
+      </a>
+      <div class="site-actions">
+        <button class="site-notification" id="open-notifications" type="button" popovertarget="site-notifications" aria-label="Уведомления"><img class="icon" src="/static/icon-ui-bell.webp" alt="" aria-hidden="true"></button>
+        <a class="site-profile" href="#preferences" aria-label="Профиль"><img class="icon" src="/static/icon-ui-profile.webp" alt="" aria-hidden="true"></a>
+      </div>
+      <section class="site-notifications edapro-sheet" id="site-notifications" popover role="dialog" aria-labelledby="notifications-title">
+        <div class="dialog-head">
+          <h2 id="notifications-title">Уведомления</h2>
+          <button class="icon-button" type="button" popovertarget="site-notifications" popovertargetaction="hide" aria-label="Закрыть" autofocus><img class="icon" src="/static/icon-ui-close.webp" alt="" aria-hidden="true"></button>
+        </div>
+        <p id="notifications-summary" role="status">Проверяем покупки и запасы…</p>
+        <div class="notification-cards">
+          <a class="notification-card" id="notifications-shopping" href="#shopping" hidden>
+            <div class="notification-card-top">
+              <img class="notification-art" src="/static/ref-pantry-cart.webp" width="112" height="131" alt="">
+              <div><strong>Нужно докупить продукты</strong><small id="notifications-buy-count"></small></div>
+              <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true">
+            </div>
+            <span class="notification-cta">Открыть покупки</span>
+          </a>
+          <a class="notification-card notification-card-stock" id="notifications-pantry" href="#pantry" hidden>
+            <div class="notification-card-top">
+              <span class="notification-art notification-stock-art"><img src="/static/icon-product-oats-jar.webp" alt=""><img src="/static/icon-product-cheese.webp" alt=""></span>
+              <div><strong>Заканчиваются запасы</strong><small id="notifications-stock-count"></small></div>
+              <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true">
+            </div>
+            <span class="notification-cta">Открыть запасы</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="layout" id="main">
+    <section class="home-view" id="home" aria-labelledby="home-title">
+      <div class="home-greeting">
+        <h1 id="home-title" tabindex="-1">Привет! <img class="icon" src="/static/icon-ui-favorite.webp" alt="" aria-hidden="true"></h1>
+        <p>Давай приготовим что-то вкусное и выгодное?</p>
+      </div>
+      <section class="dashboard-feature" id="dashboard-feature" aria-label="Возможности ЕдаПро">
+        <article class="dashboard-slide" id="dashboard-menu-slide">
+          <img class="dashboard-basket" src="/static/home-basket.webp" alt="" fetchpriority="high" width="179" height="164">
+          <div class="dashboard-slide-content">
+            <h2>Выгодное меню<br>на неделю</h2>
+            <p>Блюда с учётом цен<br>в твоих магазинах</p>
+            <a class="dashboard-cta" id="start-personal" href="#preferences">Собрать меню <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          </div>
+        </article>
+        <article class="dashboard-slide dashboard-slide-alt" id="dashboard-foodie-slide" hidden>
+          <img class="dashboard-basket dashboard-chef" src="/static/foodie-chef.webp" alt="" width="125" height="160">
+          <div class="dashboard-slide-content">
+            <h2>Твой помощник<br>Фуди</h2>
+            <p>Чат и разделы<br>ЕдаПро</p>
+            <a class="dashboard-cta" href="#foodie">Открыть Фуди <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          </div>
+        </article>
+        <article class="dashboard-slide dashboard-slide-alt" id="dashboard-pantry-slide" hidden>
+          <img class="dashboard-basket" src="/static/home-basket.webp" alt="" width="179" height="164">
+          <div class="dashboard-slide-content">
+            <h2>Готовим из того,<br>что есть дома</h2>
+            <p>Учти запасы перед<br>покупками</p>
+            <a class="dashboard-cta" href="#pantry">Открыть запасы <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          </div>
+        </article>
+        <div class="dashboard-indicators" role="group" aria-label="Показать карточку">
+          <button type="button" aria-label="Выгодное меню" title="Выгодное меню" aria-controls="dashboard-menu-slide" aria-pressed="true"></button>
+          <button type="button" aria-label="Помощник Фуди" title="Помощник Фуди" aria-controls="dashboard-foodie-slide" aria-pressed="false"></button>
+          <button type="button" aria-label="Домашние запасы" title="Домашние запасы" aria-controls="dashboard-pantry-slide" aria-pressed="false"></button>
+        </div>
+      </section>
+      <nav class="dashboard-shortcuts" aria-label="Быстрые действия">
+        <a href="#recommendations"><img class="icon" src="/static/icon-ui-chef-hat.webp" alt="" aria-hidden="true"><span>Рекомендации<br>для тебя</span></a>
+        <a href="#pantry"><img class="icon" src="/static/icon-ui-fridge.webp" alt="" aria-hidden="true"><span>Холодильник<br>и запасы</span></a>
+        <a class="dashboard-shortcut-shopping" href="#shopping"><img class="icon" src="/static/icon-ui-cart.webp" alt="" aria-hidden="true"><span>Список<br>покупок</span></a>
+        <a href="#menu"><img class="icon" src="/static/icon-ui-calendar.webp" alt="" aria-hidden="true"><span>План питания</span></a>
+      </nav>
+      <a class="dashboard-comparison" href="#shopping" aria-labelledby="dashboard-comparison-title dashboard-comparison-value">
+        <div class="dashboard-comparison-copy">
+          <h2 id="dashboard-comparison-title">Сравнение цен <img class="icon" src="/static/icon-ui-compare.webp" alt="" aria-hidden="true"></h2>
+          <p id="dashboard-comparison-caption">По текущему списку · демо</p>
+          <div class="dashboard-comparison-result">
+            <strong id="dashboard-comparison-value">Считаем…</strong>
+            <span id="dashboard-comparison-rate" hidden></span>
+          </div>
+        </div>
+        <img class="icon dashboard-comparison-art" src="/static/icon-ui-coins.webp" alt="" aria-hidden="true">
+      </a>
+      <section class="dashboard-dishes" id="home-plan" aria-labelledby="home-plan-title" hidden>
+        <div class="dashboard-dishes-heading">
+          <div>
+            <h2 id="home-plan-title">Сегодня рекомендуем</h2>
+            <p>Из твоего плана питания</p>
+          </div>
+          <a href="#recommendations">Все <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+        </div>
+        <p id="home-plan-meta" hidden></p>
+        <div class="home-dinners" id="home-dinners"></div>
+      </section>
+      <a class="dashboard-foodie-link" href="#foodie">Открыть чат Фуди <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+    </section>
+
+    <p class="feedback" id="feedback" role="alert" hidden></p>
+    <noscript><p class="feedback">Включите JavaScript, чтобы редактировать меню и пересчитывать покупки.</p></noscript>
+    <p class="loading" id="loading" role="status">Загружаем меню и цены…</p>
+
+    <section id="prices" aria-labelledby="prices-title" hidden>
+      <div class="shopping-heading">
+        <a class="shopping-back" href="#shopping" aria-label="К покупкам"><img class="icon" src="/static/icon-ui-back.webp" alt=""></a>
+        <h1 id="prices-title" tabindex="-1">Цены магазинов</h1>
+      </div>
+      <div class="market-tabs">
+        <button id="prices-basket" type="button" aria-pressed="true">Мой список</button>
+        <button id="prices-all" type="button" aria-pressed="false">Все товары</button>
+      </div>
+      <p class="market-caption">Цены витрин без привязки к адресу. Наличие и доставка не проверены.</p>
+      <div id="prices-filters" hidden>
+        <input id="prices-search" type="search" placeholder="Например, рис или гречка" aria-label="Найти товар">
+        <select id="prices-retailer" aria-label="Магазин"></select>
+        <label><input type="checkbox" id="prices-archive"> Показать архив</label>
+      </div>
+      <div id="prices-results" aria-live="polite"></div>
+    </section>
+    <section id="library" aria-labelledby="library-title" hidden>
+      <a class="text-link" href="#recommendations">Вернуться к подбору</a>
+      <h1 id="library-title" tabindex="-1">Рецепты из «Еды»</h1>
+      <p>Авторские рецепты в исходных порциях. Ограничения профиля и цены здесь не учитываются.</p>
+      <input id="library-search" type="search" placeholder="Блюдо или ингредиент" aria-label="Блюдо или ингредиент">
+      <div id="library-count" role="status"></div>
+      <div id="library-results"></div>
+    </section>
+    <section class="preferences-view" id="preferences" aria-labelledby="preferences-title" hidden>
+      <header class="planner-topbar preferences-topbar">
+        <a class="planner-icon-link" id="preferences-back" href="#home" aria-label="Назад"><img class="icon" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+        <h1 id="preferences-title" tabindex="-1">Настройки питания</h1>
+        <img class="planner-avatar" src="/static/planner-avatar-art.webp" alt="" width="46" height="46">
+      </header>
+      <div class="planner-art-card preferences-hero">
+        <div class="planner-art-copy">
+          <h2>Твои предпочтения</h2>
+          <p>Настрой меню под свой стиль питания и ритм жизни</p>
+        </div>
+        <img class="planner-card-art" src="/static/planner-preferences-art.webp" alt="">
+      </div>
+      <form class="preferences-panel" id="preferences-form">
+        <fieldset class="store-field">
+          <legend class="planner-sr">Где покупаете продукты?</legend>
+          <div class="store-choices">
+            <label class="store-choice"><input type="checkbox" name="stores" value="pyaterochka" checked><img src="/static/ref-pantry-pyaterochka.webp" alt=""><span>Пятёрочка</span><span class="planner-status-dot" aria-hidden="true"></span></label>
+            <label class="store-choice"><input type="checkbox" name="stores" value="magnit" checked><img src="/static/ref-pantry-magnit.webp" alt=""><span>Магнит</span><span class="planner-status-dot" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+        <div class="numeric-preferences">
+          <div class="preference-tile planner-surface">
+            <label for="menu-budget">Бюджет на меню</label>
+            <img class="preference-tile-art" src="/static/icon-ui-coins.webp" alt="">
+            <div class="preference-stepper">
+              <button type="button" data-step-field="menu-budget" data-change="-50" aria-label="Уменьшить бюджет на 50 рублей"><img class="icon" src="/static/icon-ui-minus.webp" alt="" aria-hidden="true"></button>
+              <span class="preference-number"><input id="menu-budget" name="budget" type="number" inputmode="decimal" min="0" step="0.01" value="700" required><span aria-hidden="true">₽</span></span>
+              <button type="button" data-step-field="menu-budget" data-change="50" aria-label="Увеличить бюджет на 50 рублей"><img class="icon" src="/static/icon-ui-plus.webp" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+          <div class="preference-tile planner-surface">
+            <label for="people-count">Порции</label>
+            <img class="preference-tile-art" src="/static/planner-people-art.webp" alt="">
+            <div class="preference-stepper">
+              <button type="button" data-step-field="people-count" data-change="-1" aria-label="Уменьшить число порций"><img class="icon" src="/static/icon-ui-minus.webp" alt="" aria-hidden="true"></button>
+              <span class="preference-number"><input id="people-count" name="servings" type="number" inputmode="numeric" min="1" max="100" value="2" required></span>
+              <button type="button" data-step-field="people-count" data-change="1" aria-label="Увеличить число порций"><img class="icon" src="/static/icon-ui-plus.webp" alt="" aria-hidden="true"></button>
+            </div>
+          </div>
+        </div>
+        <section class="time-preference planner-surface" aria-labelledby="time-preference-title">
+          <div class="time-preference-head">
+            <h2 id="time-preference-title">Время на готовку</h2>
+            <label class="time-custom"><span class="planner-sr">Свой лимит времени</span><input id="recipe-limit" name="max_minutes" type="number" inputmode="numeric" min="1" value="35" required><span aria-hidden="true">мин</span></label>
+          </div>
+          <img class="time-preference-art" src="/static/planner-timer-art.webp" alt="">
+          <div class="time-choices" role="group" aria-label="Варианты времени на готовку">
+            <button type="button" data-minutes="15" aria-pressed="false">15 мин</button>
+            <button type="button" data-minutes="30" aria-pressed="false">30 мин</button>
+            <button type="button" data-minutes="45" aria-pressed="false">45 мин</button>
+          </div>
+        </section>
+        <section class="ingredient-preference planner-surface" id="ingredients-filter" aria-labelledby="ingredient-preference-title">
+          <div class="ingredient-preference-head">
+            <h2 id="ingredient-preference-title">Исключить продукты <span id="exclusion-count"></span></h2>
+            <button class="planner-icon-link" id="toggle-exclusions" type="button" aria-label="Показать все продукты" aria-controls="exclude-choices" aria-expanded="false" hidden><img class="icon icon--down" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></button>
+          </div>
+          <div class="exclude-choices" id="exclude-choices"></div>
+        </section>
+        <p class="feedback" id="preferences-error" role="alert" hidden></p>
+        <button class="primary-button planner-primary" id="find-menu" type="submit" disabled>
+          Подобрать блюда <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true">
+        </button>
+      </form>
+    </section>
+
+    <section class="recommendations-view" id="recommendations" aria-labelledby="recommendations-title" hidden>
+      <header class="planner-topbar">
+        <a class="planner-icon-link" id="recommendations-back" href="#home" aria-label="На главную"><img class="icon" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+        <a class="planner-brand" href="#home"><img class="icon" src="/static/icon-ui-chef-hat.webp" alt="" aria-hidden="true">ЕдаПро</a>
+        <a class="planner-icon-link" href="#preferences" aria-label="Изменить настройки"><img class="icon" src="/static/icon-ui-settings.webp" alt="" aria-hidden="true"></a>
+      </header>
+      <div class="recommendations-head">
+        <h1 id="recommendations-title" tabindex="-1">Меню для тебя</h1>
+        <a class="library-link" href="#library"><img src="/static/icon-ui-recipe-book.webp" alt="">Рецепты из «Еды» <span>Смотреть все →</span></a>
+        <p class="planner-sr" id="profile-summary"></p>
+        <div class="planner-filters" aria-label="Настройки подбора">
+          <a href="#preferences" data-preference-target="people-count"><img class="planner-filter-art" src="/static/planner-people-art.webp" alt=""><span id="filter-portions"></span><img class="icon icon--down" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          <a href="#preferences" data-preference-target="recipe-limit"><img class="planner-filter-art" src="/static/planner-timer-art.webp" alt=""><span id="filter-time"></span><img class="icon icon--down" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          <a href="#preferences" data-preference-target="menu-budget"><img class="planner-filter-art" src="/static/icon-ui-coins.webp" alt=""><span id="filter-budget"></span><img class="icon icon--down" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+        </div>
+        <button class="secondary-button planner-sr" id="jump-selection" type="button" hidden>К выбору</button>
+      </div>
+      <p class="loading" id="recommendations-loading" role="status" hidden>Подбираем блюда и считаем покупки…</p>
+      <div class="recommendations-empty" id="recommendations-empty" hidden>
+        <h2 id="empty-title"></h2>
+        <p id="empty-message"></p>
+        <a class="primary-button planner-primary" href="#preferences">Изменить настройки <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+        <button class="secondary-button" id="retry-recommendations" type="button" hidden>Повторить подбор</button>
+      </div>
+      <div class="recommendations-content" id="recommendations-content" hidden>
+        <div class="recommendation-feed" id="recommendation-feed" aria-label="Подходящие блюда"></div>
+        <section class="selection-panel" aria-labelledby="selection-title">
+          <h2 class="planner-sr" id="selection-title" tabindex="-1">Ваш выбор</h2>
+          <div class="selection-summary">
+            <img class="selection-art" src="/static/planner-basket-art.webp" alt="">
+            <div class="selection-values">
+              <p id="selection-count" class="selection-count" role="status"></p>
+              <div class="selection-cost" id="selection-cost" aria-live="polite"></div>
+            </div>
+          </div>
+          <ul id="selection-list" class="selection-list planner-sr"></ul>
+          <p id="selection-note" class="selection-note planner-sr">Итог учитывает продукты дома и общие упаковки для выбранных блюд.</p>
+          <p class="feedback" id="selection-error" role="alert" hidden></p>
+          <button class="primary-button planner-primary" id="apply-menu" type="button" disabled>
+            Добавить в план <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true">
+          </button>
+        </section>
+      </div>
+    </section>
+
+    <div class="workspace" id="workspace" hidden>
+      <section class="week-plan" id="menu" aria-labelledby="menu-title" hidden>
+        <div class="week-plan-head">
+          <h1 id="menu-title" tabindex="-1">План питания</h1>
+          <p>Готовый план ужинов на неделю</p>
+          <p class="planner-sr" id="portion-total"></p>
+        </div>
+        <div class="week-calendar" id="week-calendar" role="group" aria-label="Дни плана"></div>
+        <div class="planner-art-card week-hero" id="week-hero">
+          <div class="planner-art-copy">
+            <h2 id="week-dinner-count"></h2>
+            <p>Быстро, вкусно и с учётом твоих предпочтений</p>
+          </div>
+          <img class="planner-card-art" src="/static/planner-week-art.webp" alt="">
+        </div>
+        <p class="plan-message" id="plan-message" role="status" hidden></p>
+        <div class="dinner-grid" id="dinners"></div>
+        <div class="planner-art-card week-shopping" id="week-shopping">
+          <img class="planner-card-art" src="/static/planner-basket-art.webp" alt="">
+          <div class="planner-art-copy">
+            <h2>Покупки</h2>
+            <p id="week-shopping-days"></p>
+            <a class="primary-button planner-primary plan-shopping" href="#shopping">К списку покупок <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          </div>
+        </div>
+        <section id="saved-recipes" aria-labelledby="saved-title" hidden>
+          <h2 id="saved-title">Избранные рецепты</h2>
+          <div id="saved-list"></div>
+        </section>
+        <a class="library-link" href="#library"><img src="/static/icon-ui-recipe-book.webp" alt="">Рецепты из «Еды» <span>Смотреть все →</span></a>
+        <div class="menu-settings">
+          <a class="text-link" href="#preferences">Подобрать меню <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          <p id="storage-note" role="status"></p>
+          <button class="reset-menu" id="reset-menu" type="button">Сбросить меню и запасы</button>
+        </div>
+      </section>
+
+      <section class="pantry" id="pantry" aria-labelledby="pantry-title" hidden>
+        <div class="section-head page-head workspace-head">
+          <div>
+            <h1 id="pantry-title" tabindex="-1">Запасы дома</h1>
+            <p>Эти продукты учитываются в списке покупок.</p>
+          </div>
+          <button class="secondary-button" id="open-pantry" type="button">
+            <img class="icon" src="/static/icon-ui-edit.webp" alt="" aria-hidden="true"><span>Изменить запасы</span>
+          </button>
+        </div>
+        <dl class="pantry-list" id="pantry-list"></dl>
+      </section>
+
+      <section class="shopping" id="shopping" aria-labelledby="shopping-title" hidden>
+        <div class="shopping-heading">
+          <a class="shopping-back" id="shopping-back" href="#home" aria-label="Назад"><img class="icon" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
+          <h1 id="shopping-title" tabindex="-1">Список покупок</h1>
+        </div>
+        <a href="#prices" class="library-link market-entry"><img src="/static/icon-ui-compare.webp" alt="">Цены магазинов<span>Сравнить →</span></a>
+        <div class="shopping-hero" aria-live="polite">
+          <div class="shopping-hero-text">
+            <strong id="shopping-count"></strong>
+            <span class="shopping-total" id="shopping-total"></span>
+            <span class="price-note" title="Доставка в суммы не входит">Демо-цены</span>
+          </div>
+          <img class="shopping-basket-art" src="/static/home-basket.webp" width="179" height="164" alt="">
+        </div>
+        <div class="shopping-panel">
+          <div class="retailer-options" id="retailer-options" role="group" aria-label="Списки покупок по магазинам"></div>
+          <p class="comparison-note" id="comparison-note" aria-live="polite"></p>
+          <div class="grocery" id="grocery" aria-labelledby="grocery-heading"></div>
+          <div class="shopping-actions" id="shopping-actions" hidden>
+            <button class="primary-button edapro-green-button" id="shopping-mark-all" type="button">
+              <span id="shopping-mark-label">Отметить всё купленным</span><img class="icon" src="/static/icon-ui-check.webp" alt="" aria-hidden="true">
+            </button>
+            <button class="shopping-reset" id="shopping-reset" type="button" hidden>Снять отметки</button>
+            <p class="edapro-sr-only" id="shopping-status" role="status"></p>
+          </div>
+          <details class="shopping-price-details" id="shopping-price-details">
+            <summary>Состав корзины и цены</summary>
+            <p id="shopping-meta"></p>
+            <p>Цены демонстрационные. Доставка в суммы не входит.</p>
+            <div id="shopping-packages"></div>
+            <a href="#pantry">Учесть запасы</a>
+          </details>
+        </div>
+      </section>
+    </div>
+    <section class="foodie-view" id="foodie" aria-labelledby="foodie-title" hidden></section>
+  </main>
+
+  <nav class="site-nav" aria-label="Основное меню">
+    <a href="#home" data-nav="home" aria-current="page"><img class="icon" src="/static/icon-ui-home.webp" alt="" aria-hidden="true">Главная</a>
+    <a href="#recommendations" data-nav="recommendations"><img class="icon" src="/static/icon-ui-recipe-book.webp" alt="" aria-hidden="true">Рецепты</a>
+    <a href="#shopping" data-nav="shopping"><img class="icon" src="/static/icon-ui-cart.webp" alt="" aria-hidden="true">Покупки</a>
+    <a href="#pantry" data-nav="pantry"><img class="icon" src="/static/icon-ui-fridge.webp" alt="" aria-hidden="true">Запасы</a>
+    <a href="#preferences" data-nav="preferences"><img class="icon" src="/static/icon-ui-profile.webp" alt="" aria-hidden="true">Профиль</a>
+  </nav>
+
+  <dialog class="edapro-sheet" id="pantry-dialog" aria-labelledby="pantry-dialog-title">
+    <form id="pantry-form">
+      <div class="dialog-head">
+        <h2 id="pantry-dialog-title">Добавить продукт</h2>
+        <button class="icon-button close-dialog" type="button" aria-label="Закрыть" autofocus><img class="icon" src="/static/icon-ui-close.webp" alt="" aria-hidden="true"></button>
+      </div>
+      <label class="pantry-search">
+        <img class="icon" src="/static/icon-ui-search.webp" alt="" aria-hidden="true">
+        <input type="search" id="pantry-search" aria-label="Найти продукт" placeholder="Найти продукт" autocomplete="off" aria-controls="pantry-fields">
+      </label>
+      <div id="pantry-fields" class="pantry-fields"></div>
+      <p id="pantry-search-empty" role="status" hidden>Ничего не нашли. Попробуйте другое название.</p>
+      <p class="feedback" id="pantry-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="pantry-save" class="primary-button edapro-green-button" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="edapro-sheet" id="replacement-dialog" aria-labelledby="replacement-dialog-title">
+    <form id="replacement-form">
+      <div class="dialog-head">
+        <h2 id="replacement-dialog-title">Заменить блюдо</h2>
+        <button class="icon-button close-dialog" type="button" aria-label="Закрыть" autofocus><img class="icon" src="/static/icon-ui-close.webp" alt="" aria-hidden="true"></button>
+      </div>
+      <div class="recipe-options" id="recipe-options" role="radiogroup" aria-label="Новое блюдо"></div>
+      <p class="feedback" id="replacement-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="replacement-confirm" class="primary-button edapro-green-button" type="submit">Заменить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="swap-choice" aria-labelledby="swap-title">
+    <h2 id="swap-title">Что заменить?</h2>
+    <p id="swap-next"></p>
+    <div id="swap-items"></div>
+    <form method="dialog"><button class="secondary-button">Отмена</button></form>
+  </dialog>
+  <dialog id="library-detail" aria-labelledby="library-name">
+    <form method="dialog"><button aria-label="Закрыть"><img class="icon" src="/static/icon-ui-close.webp" alt=""></button></form>
+    <h2 id="library-name"></h2>
+    <div id="library-body"></div>
+  </dialog>
+  <dialog id="recipe-dialog" class="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <div class="recipe-heading">
+      <button class="close-dialog" type="button" aria-label="Назад" autofocus><img class="icon" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></button>
+      <span class="brand"><img class="icon" src="/static/icon-ui-chef-hat.webp" alt="" aria-hidden="true">ЕдаПро</span>
+      <a class="site-profile" id="recipe-profile" href="#preferences" aria-label="Профиль"><img class="icon" src="/static/icon-ui-profile.webp" alt="" aria-hidden="true"></a>
+    </div>
+    <div class="recipe-hero">
+      <div id="recipe-photo"></div>
+      <button id="recipe-favorite" type="button" aria-label="В избранное" aria-pressed="false"><img class="icon" src="/static/icon-ui-favorite.webp" alt=""></button>
+      <h2 id="recipe-dialog-title"></h2>
+      <div class="recipe-meta"><img class="icon" src="/static/icon-ui-timer.webp" alt="" aria-hidden="true"><time id="recipe-time"></time></div>
+    </div>
+    <div class="recipe-body">
+      <div class="recipe-serving">
+        <div class="recipe-serving-label" id="recipe-serving-label"></div>
+        <div class="recipe-serving-stepper" role="group" aria-label="Порции">
+          <button id="recipe-minus" type="button" aria-label="Уменьшить порции"><img class="icon" src="/static/icon-ui-minus.webp" alt="" aria-hidden="true"></button>
+          <output id="recipe-portions" aria-live="polite"></output>
+          <button id="recipe-plus" type="button" aria-label="Увеличить порции"><img class="icon" src="/static/icon-ui-plus.webp" alt="" aria-hidden="true"></button>
+        </div>
+      </div>
+      <section class="recipe-ingredients" aria-labelledby="recipe-ingredients-title">
+        <h3 id="recipe-ingredients-title">Ингредиенты</h3>
+        <ul id="recipe-ingredients" role="list"></ul>
+      </section>
+      <section class="recipe-method" aria-labelledby="recipe-method-title">
+        <h3 id="recipe-method-title">Приготовление</h3>
+        <ol id="recipe-steps" role="list"></ol>
+      </section>
+      <p class="feedback" id="recipe-error" role="alert" hidden></p>
+      <div class="recipe-footer">
+        <button class="primary-button edapro-green-button" id="recipe-plan-action" type="button" hidden></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

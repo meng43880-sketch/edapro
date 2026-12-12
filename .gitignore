@@ -1,0 +1,12 @@
+__pycache__/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+artwork/
+data/eda-recipes.json
+data/address-pilot.md
+.env*
+.venv/
+.pytest_cache/
+*.pyc

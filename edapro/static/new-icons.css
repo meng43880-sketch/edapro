@@ -1,0 +1,86 @@
+img.icon, .product-pic {
+  object-fit: contain;
+}
+
+img.icon {
+  min-width: 16px;
+  min-height: 16px;
+}
+
+.product-pic {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+}
+
+.icon--forward {
+  transform: scaleX(-1);
+}
+
+.icon--down {
+  transform: rotate(-90deg);
+}
+
+.icon--up {
+  transform: rotate(90deg);
+}
+
+button:disabled img.icon {
+  opacity: .55;
+}
+
+.site-profile {
+  background: #e7f2ec;
+}
+
+.site-profile img.icon, .home-greeting h1 .icon {
+  width: 28px;
+  height: 28px;
+}
+
+.site-profile img.icon {
+  background: transparent;
+  border-radius: 0;
+}
+
+.dashboard-comparison-copy img.icon {
+  position: static;
+  filter: none;
+}
+
+.dashboard-comparison-art {
+  aspect-ratio: 1;
+}
+
+#dashboard-comparison-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+#dashboard-comparison-rate .icon, .home-cook-badge .icon, .foodie-card-time .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.pantry-ref-back .icon {
+  transform: none;
+}
+
+.pantry-ref-cart > .icon {
+  position: relative;
+  width: min(100%, 105px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.pantry-ref-food-icon .product-pic {
+  mix-blend-mode: normal;
+}
+
+.foodie-open-shopping .icon {
+  width: 16px;
+  height: 16px;
+}

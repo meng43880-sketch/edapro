@@ -1,0 +1,24 @@
+name: EdaPro tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python -X utf8 -m unittest discover -s tests
+      - run: node --test tests/test_menu_storage.js
+      - run: for file in edapro/static/*.js; do node --check "$file" || exit 1; done

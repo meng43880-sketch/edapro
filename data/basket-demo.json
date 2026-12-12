@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "kind": "demo",
+  "products": [
+    {"id":"basket-chicken-250","name":"Куриное филе","brand":"Демо ЕдаПро","package":"250 г"},
+    {"id":"basket-chicken-400","name":"Куриное филе","brand":"Демо ЕдаПро","package":"400 г"},
+    {"id":"basket-chicken-700","name":"Куриное филе","brand":"Демо ЕдаПро","package":"700 г"},
+    {"id":"basket-rice-450","name":"Рис длиннозёрный","brand":"Демо ЕдаПро","package":"450 г"},
+    {"id":"basket-rice-800","name":"Рис длиннозёрный","brand":"Демо ЕдаПро","package":"800 г"},
+    {"id":"basket-eggs-6","name":"Яйца куриные","brand":"Демо ЕдаПро","package":"6 шт"},
+    {"id":"basket-eggs-10","name":"Яйца куриные","brand":"Демо ЕдаПро","package":"10 шт"},
+    {"id":"basket-onion-500","name":"Лук репчатый","brand":"Демо ЕдаПро","package":"500 г"},
+    {"id":"basket-carrot-400","name":"Морковь","brand":"Демо ЕдаПро","package":"400 г"},
+    {"id":"basket-oil-500","name":"Масло подсолнечное","brand":"Демо ЕдаПро","package":"500 мл"},
+    {"id":"basket-lentils-450","name":"Чечевица красная","brand":"Демо ЕдаПро","package":"450 г"},
+    {"id":"basket-pasta-450","name":"Пенне без яиц","brand":"Демо ЕдаПро","package":"450 г"},
+    {"id":"basket-tomatoes-400","name":"Томаты кусочками в собственном соку","brand":"Демо ЕдаПро","package":"400 г"},
+    {"id":"basket-white-beans-240","name":"Белая фасоль консервированная без заливки","brand":"Демо ЕдаПро","package":"240 г"},
+    {"id":"basket-potatoes-1000","name":"Картофель","brand":"Демо ЕдаПро","package":"1000 г"},
+    {"id":"basket-mushrooms-250","name":"Шампиньоны свежие","brand":"Демо ЕдаПро","package":"250 г"},
+    {"id":"basket-buckwheat-400","name":"Гречневая крупа","brand":"Демо ЕдаПро","package":"400 г"},
+    {"id":"basket-peas-400","name":"Зелёный горошек замороженный","brand":"Демо ЕдаПро","package":"400 г"}
+  ],
+  "offers": [
+    {
+      "product_id":"basket-chicken-250","retailer":"Пятёрочка","sku":"DEMO-B-P-CHICKEN-250",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "119.90", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-chicken-250","retailer":"Магнит","sku":"DEMO-B-M-CHICKEN-250",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "109.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-chicken-400","retailer":"Пятёрочка","sku":"DEMO-B-P-CHICKEN-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "174.90", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-chicken-400","retailer":"Магнит","sku":"DEMO-B-M-CHICKEN-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "179.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-chicken-700","retailer":"Пятёрочка","sku":"DEMO-B-P-CHICKEN-700",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "319.90", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-chicken-700","retailer":"Магнит","sku":"DEMO-B-M-CHICKEN-700",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "269.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-rice-450","retailer":"Пятёрочка","sku":"DEMO-B-P-RICE-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "79.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-rice-450","retailer":"Магнит","sku":"DEMO-B-M-RICE-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "83.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-rice-800","retailer":"Пятёрочка","sku":"DEMO-B-P-RICE-800",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "139.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-rice-800","retailer":"Магнит","sku":"DEMO-B-M-RICE-800",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "132.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-eggs-6","retailer":"Пятёрочка","sku":"DEMO-B-P-EGGS-6",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "99.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-eggs-6","retailer":"Магнит","sku":"DEMO-B-M-EGGS-6",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "95.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-eggs-10","retailer":"Пятёрочка","sku":"DEMO-B-P-EGGS-10",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "99.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-eggs-10","retailer":"Магнит","sku":"DEMO-B-M-EGGS-10",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "109.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-onion-500","retailer":"Пятёрочка","sku":"DEMO-B-P-ONION-500",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "44.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-onion-500","retailer":"Магнит","sku":"DEMO-B-M-ONION-500",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "45.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-carrot-400","retailer":"Пятёрочка","sku":"DEMO-B-P-CARROT-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "48.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-carrot-400","retailer":"Магнит","sku":"DEMO-B-M-CARROT-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "39.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-oil-500","retailer":"Пятёрочка","sku":"DEMO-B-P-OIL-500",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "89.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-oil-500","retailer":"Магнит","sku":"DEMO-B-M-OIL-500",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "92.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-lentils-450","retailer":"Пятёрочка","sku":"DEMO-B-P-LENTILS-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "103.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-lentils-450","retailer":"Магнит","sku":"DEMO-B-M-LENTILS-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "97.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-pasta-450","retailer":"Пятёрочка","sku":"DEMO-B-P-PASTA-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "79.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-pasta-450","retailer":"Магнит","sku":"DEMO-B-M-PASTA-450",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "74.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-tomatoes-400","retailer":"Пятёрочка","sku":"DEMO-B-P-TOMATOES-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "89.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-tomatoes-400","retailer":"Магнит","sku":"DEMO-B-M-TOMATOES-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "94.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-white-beans-240","retailer":"Пятёрочка","sku":"DEMO-B-P-WHITE-BEANS-240",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "99.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-white-beans-240","retailer":"Магнит","sku":"DEMO-B-M-WHITE-BEANS-240",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "91.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-potatoes-1000","retailer":"Пятёрочка","sku":"DEMO-B-P-POTATOES-1000",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "69.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-potatoes-1000","retailer":"Магнит","sku":"DEMO-B-M-POTATOES-1000",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "76.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-mushrooms-250","retailer":"Пятёрочка","sku":"DEMO-B-P-MUSHROOMS-250",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "139.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-mushrooms-250","retailer":"Магнит","sku":"DEMO-B-M-MUSHROOMS-250",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "129.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-buckwheat-400","retailer":"Пятёрочка","sku":"DEMO-B-P-BUCKWHEAT-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "69.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-buckwheat-400","retailer":"Магнит","sku":"DEMO-B-M-BUCKWHEAT-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "74.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-peas-400","retailer":"Пятёрочка","sku":"DEMO-B-P-PEAS-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "129.99", "availability": "in_stock"
+    },
+    {
+      "product_id":"basket-peas-400","retailer":"Магнит","sku":"DEMO-B-M-PEAS-400",
+      "context": {"city":"Москва","location_kind":"zone","location":"demo-centre","channel":"delivery"},
+      "observed_at": "2026-12-01T12:00:00+03:00", "source": "Синтетическое наблюдение ЕдаПро",
+      "price_status": "confirmed", "price_rub": "124.99", "availability": "in_stock"
+    }
+  ]
+}

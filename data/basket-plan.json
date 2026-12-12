@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "ingredients": [
+    {"id":"chicken","name":"Куриное филе","unit":"g","products":["basket-chicken-250","basket-chicken-400","basket-chicken-700"]},
+    {"id":"rice","name":"Рис длиннозёрный","unit":"g","products":["basket-rice-450","basket-rice-800"]},
+    {"id":"eggs","name":"Яйца куриные","unit":"pc","products":["basket-eggs-6","basket-eggs-10"]},
+    {"id":"onion","name":"Лук репчатый","unit":"g","products":["basket-onion-500"]},
+    {"id":"carrot","name":"Морковь","unit":"g","products":["basket-carrot-400"]},
+    {"id":"oil","name":"Масло подсолнечное","unit":"ml","products":["basket-oil-500"]},
+    {"id":"lentils","name":"Чечевица красная","unit":"g","products":["basket-lentils-450"]},
+    {"id":"pasta","name":"Пенне без яиц","unit":"g","products":["basket-pasta-450"]},
+    {"id":"tomatoes","name":"Томаты кусочками в собственном соку","unit":"g","products":["basket-tomatoes-400"]},
+    {"id":"white-beans","name":"Белая фасоль консервированная без заливки","unit":"g","products":["basket-white-beans-240"]},
+    {"id":"potatoes","name":"Картофель","unit":"g","products":["basket-potatoes-1000"]},
+    {"id":"mushrooms","name":"Шампиньоны свежие","unit":"g","products":["basket-mushrooms-250"]},
+    {"id":"buckwheat","name":"Гречневая крупа","unit":"g","products":["basket-buckwheat-400"]},
+    {"id":"peas","name":"Зелёный горошек замороженный","unit":"g","products":["basket-peas-400"]}
+  ],
+  "recipes": [
+    {
+      "id": "chicken-rice", "name": "Рис с курицей и луком", "portions": 2,
+      "ingredients": [
+        {"ingredient":"chicken","amount":360,"unit":"g"},
+        {"ingredient":"rice","amount":160,"unit":"g"},
+        {"ingredient":"onion","amount":100,"unit":"g"},
+        {"ingredient":"oil","amount":20,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 30,
+        "steps": [
+          "Промойте рис и сварите его в воде по инструкции на упаковке.",
+          "Нарежьте лук тонкими полукольцами, а куриное филе — небольшими кусочками.",
+          "Разогрейте масло в сковороде на среднем огне. Обжарьте лук до мягкости, затем добавьте курицу. Помешивайте, пока температура в центре самого крупного кусочка не достигнет 74 °C.",
+          "Переложите готовый рис в сковороду, перемешайте с курицей и луком и прогрейте вместе пару минут."
+        ]
+      }
+    },
+    {
+      "id": "fried-rice", "name": "Жареный рис с яйцом и морковью", "portions": 4,
+      "ingredients": [
+        {"ingredient":"rice","amount":320,"unit":"g"},
+        {"ingredient":"eggs","amount":4,"unit":"pc"},
+        {"ingredient":"carrot","amount":220,"unit":"g"},
+        {"ingredient":"oil","amount":40,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 25,
+        "steps": [
+          "Промойте рис, сварите по инструкции на упаковке и разложите на широкой тарелке, чтобы вышел пар. Натрите морковь на крупной тёрке.",
+          "Взбейте яйца вилкой. Разогрейте часть масла, влейте яйца и перемешивайте лопаткой, пока они не схватятся. Переложите их на тарелку.",
+          "В оставшемся масле обжарьте морковь до мягкости. Добавьте рис и жарьте на сильном огне, разбивая лопаткой комки.",
+          "Верните яйца в сковороду, перемешайте с рисом и морковью и сразу подавайте."
+        ]
+      }
+    },
+    {
+      "id": "chicken-omelette", "name": "Омлет с курицей и морковью", "portions": 2,
+      "ingredients": [
+        {"ingredient":"chicken","amount":240,"unit":"g"},
+        {"ingredient":"eggs","amount":4,"unit":"pc"},
+        {"ingredient":"carrot","amount":100,"unit":"g"},
+        {"ingredient":"onion","amount":80,"unit":"g"},
+        {"ingredient":"oil","amount":15,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 25,
+        "steps": [
+          "Мелко нарежьте лук и куриное филе. Натрите морковь, яйца взбейте вилкой до однородности.",
+          "Разогрейте масло в сковороде. Обжарьте лук и морковь до мягкости, добавьте курицу и готовьте, помешивая, до 74 °C в центре самых крупных кусочков.",
+          "Убавьте огонь и залейте начинку яйцами. Накройте крышкой и готовьте, пока омлет не схватится по всей поверхности.",
+          "Снимите сковороду с огня и разделите омлет на порции."
+        ]
+      }
+    },
+    {
+      "id": "rice-with-lentils", "name": "Рис с красной чечевицей", "portions": 2,
+      "ingredients": [
+        {"ingredient":"rice","amount":200,"unit":"g"},
+        {"ingredient":"lentils","amount":160,"unit":"g"},
+        {"ingredient":"carrot","amount":120,"unit":"g"},
+        {"ingredient":"onion","amount":80,"unit":"g"},
+        {"ingredient":"oil","amount":20,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 35,
+        "steps": [
+          "Промойте рис и чечевицу по отдельности. Сварите их в воде в двух кастрюлях по инструкции на упаковках. Когда чечевица станет мягкой, слейте лишнюю воду.",
+          "Нарежьте лук мелкими кубиками, морковь натрите на крупной тёрке.",
+          "Разогрейте масло в глубокой сковороде. Обжарьте лук и морковь на среднем огне, пока они не станут мягкими.",
+          "Добавьте рис и чечевицу к овощам, аккуратно перемешайте и прогрейте вместе пару минут."
+        ]
+      }
+    },
+    {
+      "id": "pasta-with-beans", "name": "Паста с томатами и белой фасолью", "portions": 2,
+      "ingredients": [
+        {"ingredient":"pasta","amount":160,"unit":"g"},
+        {"ingredient":"tomatoes","amount":400,"unit":"g"},
+        {"ingredient":"white-beans","amount":240,"unit":"g"},
+        {"ingredient":"onion","amount":60,"unit":"g"},
+        {"ingredient":"oil","amount":15,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 20,
+        "steps": [
+          "Поставьте воду для пасты. Пока она закипает, мелко нарежьте лук. Слейте заливку с фасоли и промойте её.",
+          "Сварите пенне по инструкции на упаковке. Пока паста варится, обжарьте лук на масле 3–4 минуты до мягкости.",
+          "Добавьте к луку томаты вместе с соком и тушите без крышки 6–8 минут до загустения. Добавьте фасоль и прогрейте 2 минуты.",
+          "Слейте воду с пенне, добавьте их в сковороду, перемешайте с соусом и подавайте."
+        ]
+      }
+    },
+    {
+      "id": "potatoes-with-mushrooms", "name": "Жареный картофель с шампиньонами", "portions": 2,
+      "ingredients": [
+        {"ingredient":"potatoes","amount":450,"unit":"g"},
+        {"ingredient":"mushrooms","amount":250,"unit":"g"},
+        {"ingredient":"onion","amount":80,"unit":"g"},
+        {"ingredient":"oil","amount":30,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 30,
+        "steps": [
+          "Промойте картофель, нарежьте тонкими дольками и обсушите. Шампиньоны нарежьте пластинками, лук — тонкими полукольцами.",
+          "Разогрейте половину масла в широкой сковороде. Обжарьте шампиньоны на огне выше среднего 5–6 минут, пока не выпарится жидкость. Добавьте лук и жарьте ещё 3 минуты. Переложите на тарелку.",
+          "В той же сковороде разогрейте оставшееся масло. Разложите картофель тонким слоем и жарьте 12–15 минут, периодически переворачивая, до румяной корочки и мягкости внутри.",
+          "Верните шампиньоны с луком, перемешайте с картофелем и прогрейте вместе пару минут."
+        ]
+      }
+    },
+    {
+      "id": "buckwheat-with-vegetables", "name": "Гречка с морковью и зелёным горошком", "portions": 2,
+      "ingredients": [
+        {"ingredient":"buckwheat","amount":160,"unit":"g"},
+        {"ingredient":"carrot","amount":100,"unit":"g"},
+        {"ingredient":"peas","amount":150,"unit":"g"},
+        {"ingredient":"onion","amount":60,"unit":"g"},
+        {"ingredient":"oil","amount":15,"unit":"ml"}
+      ],
+      "cooking": {
+        "minutes": 25,
+        "steps": [
+          "Промойте гречку и поставьте вариться по инструкции на упаковке.",
+          "Пока варится гречка, нарежьте морковь мелкими кубиками и измельчите лук.",
+          "Разогрейте масло и обжарьте морковь с луком 5–6 минут до мягкости. Добавьте замороженный горошек и немного воды, затем накройте крышкой и готовьте по инструкции на упаковке горошка.",
+          "Когда гречка сварится, разрыхлите её вилкой и перемешайте с овощами."
+        ]
+      }
+    }
+  ],
+  "dinners": [
+    {"id":"dinner-1","recipe":"chicken-rice","portions":2,"alternatives":[]},
+    {"id":"dinner-2","recipe":"fried-rice","portions":2,"alternatives":[]},
+    {"id":"dinner-3","recipe":"chicken-omelette","portions":2,"alternatives":["rice-with-lentils","pasta-with-beans","potatoes-with-mushrooms"]}
+  ],
+  "pantry": [
+    {"ingredient":"rice","amount":40,"unit":"g"},
+    {"ingredient":"eggs","amount":2,"unit":"pc"},
+    {"ingredient":"onion","amount":80,"unit":"g"},
+    {"ingredient":"carrot","amount":100,"unit":"g"},
+    {"ingredient":"oil","amount":40,"unit":"ml"}
+  ]
+}
