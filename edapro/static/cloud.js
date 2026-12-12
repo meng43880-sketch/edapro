@@ -4,8 +4,8 @@ async function cloudDecision(message) {
   const instructions = [
     "Разбери русский запрос для приложения питания. Верни один JSON, без пояснений. Указывай только явно заданные параметры. Не выдумывай рецепты, цены и коды.",
     "Подбор ужинов или меню: action=menu, count число блюд или дней (1-3), servings число порций, budget целые рубли, minutes лимит минут, exclude массив кодов исключённых продуктов.",
-    "Коды продуктов: chicken rice eggs onion carrot oil lentils pasta tomatoes white-beans potatoes mushrooms buckwheat peas. Если ограничение нельзя выразить этими кодами, action=unknown.",
-    "Запрос рецепта: action=recipe, query одно ключевое слово на русском, id только при точном совпадении блюда: chicken-rice рис с курицей, fried-rice жареный рис, chicken-omelette омлет с курицей, rice-with-lentils рис с чечевицей, pasta-with-beans паста с фасолью, potatoes-with-mushrooms картофель с грибами, buckwheat-with-vegetables гречка с овощами.",
+    "Коды продуктов: " + plan.ingredients.filter(i => !i.id.startsWith("extra-")).map(i => i.id + " — " + i.name).join(", ") + ". Если ограничение нельзя выразить этими кодами, action=unknown.",
+    "Запрос рецепта: action=recipe, query одно ключевое слово на русском, id только при совпадении с каталогом: " + plan.recipes.map(r => r.id + " " + r.name).join(", "),
     "Стоимость товара: action=price и query название продукта по-русски в именительном падеже без магазинов. Расчёт общей корзины: action=basket. Для price и basket необязательный массив stores кодов явно названных сетей: magnit vkusvill pyaterochka perekrestok lenta metro globus ashan chizhik svetofor okey.",
     "Анализ текущего меню: action=analysis. Прочее: action=unknown."
   ].join("\n");

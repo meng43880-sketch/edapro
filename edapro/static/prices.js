@@ -82,6 +82,12 @@ function marketResults(data) {
     $("prices-filters").hidden = !all;
     output.textContent = "Загружаем цены…";
     if (!all && !result) return;
+    if (!all && !currentBasket().dinners.length) {
+      const link = element("a", "library-link", "Выбрать блюда для сравнения цен →");
+      link.href = "#recommendations";
+      output.replaceChildren(link);
+      return;
+    }
     try {
       const data = all ? await request(undefined, "/api/products") : await request({...choices, stores: profile.stores}, "/api/showcase");
       if (requestId !== id) return;
@@ -105,7 +111,7 @@ function marketResults(data) {
   input.oninput = filter;
   retailer.onchange = archive.onchange = filter;
   document.addEventListener("edapro:view", () => {
-    all = false;
+    all = !result || !currentBasket().dinners.length;
     input.value = "";
     retailer.value = "";
     archive.checked = false;

@@ -8,16 +8,22 @@ from edapro import web, showcase
 
 out = Path("dist")
 out.mkdir(exist_ok=True)
-shutil.copytree("edapro/static", out / "static", dirs_exist_ok=True)
+retired_covers = ("chicken-rice.webp", "fried-rice.webp", "chicken-omelette.webp",
+                  "rice-with-lentils.webp", "pasta-with-beans.webp", "potatoes-with-mushrooms.webp",
+                  "buckwheat-with-vegetables.webp")
+shutil.copytree("edapro/static", out / "static", dirs_exist_ok=True,
+                ignore=shutil.ignore_patterns(*retired_covers))
+for name in retired_covers:
+    (out / "static" / name).unlink(missing_ok=True)
 for file in Path("pages").glob("*"):
     shutil.copy(file, out)
 snapshot = json.loads((out/"offers.json").read_text(encoding="utf8"))
 showcase.products = lambda: snapshot
-with web.demo_server(0, public=True) as server:
+with web.app_server(0) as server:
     initial = {"plan":server.plan,"result":web.calculate(server.database_path,server.plan,{})}
 (out/"initial.json").write_text(json.dumps(initial), encoding="utf8")
 with ZipFile(out/"backend.zip","w") as z:
-    for file in [*Path("edapro").glob("*.py"), *Path("data").glob("basket-*.json")]:
+    for file in Path("edapro").glob("*.py"):
         z.write(file)
 for f in (out/"static").glob("*.js"):
     text = f.read_text(encoding="utf8").replace("/static/", "./static/")

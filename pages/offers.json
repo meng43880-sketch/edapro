@@ -60,7 +60,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "chicken",
   "stale": false,
   "size": {
    "amount_each": 450,
@@ -198,7 +198,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -267,7 +267,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 900,
@@ -290,7 +290,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 400,
@@ -336,7 +336,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -359,7 +359,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -382,7 +382,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -474,7 +474,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -658,7 +658,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 930,
@@ -773,7 +773,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -980,7 +980,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -1026,7 +1026,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 400,
@@ -1049,7 +1049,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -1072,7 +1072,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -1164,7 +1164,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -1371,7 +1371,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -1417,7 +1417,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 400,
@@ -1463,7 +1463,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -1486,7 +1486,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -1509,7 +1509,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -1601,7 +1601,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -2176,7 +2176,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -2222,7 +2222,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 400,
@@ -2268,7 +2268,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -2291,7 +2291,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -2383,7 +2383,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -3804,7 +3804,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -3850,7 +3850,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 400,
@@ -3896,7 +3896,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -3919,7 +3919,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -4011,7 +4011,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -4126,7 +4126,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "chicken",
   "stale": false,
   "size": {
    "amount_each": 450,
@@ -4287,7 +4287,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 950,
@@ -4310,7 +4310,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "milk",
   "stale": false,
   "size": {
    "amount_each": 930,
@@ -4356,7 +4356,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "rice",
   "stale": false,
   "size": {
    "amount_each": 900,
@@ -4402,7 +4402,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "butter",
   "stale": false,
   "size": {
    "amount_each": 180,
@@ -4448,7 +4448,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "sour-cream",
   "stale": false,
   "size": {
    "amount_each": 300,
@@ -4540,7 +4540,7 @@
   "price_date": "2026-12-12",
   "valid_from": null,
   "valid_until": null,
-  "ingredient": null,
+  "ingredient": "water",
   "stale": false,
   "size": {
    "amount_each": 1500,
@@ -5465,6 +5465,29 @@
   }
  },
  {
+  "product_id": "vkusvill:101868",
+  "name": "Смесь овощная \"Классический гарнир\", зам.",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 14500,
+  "url": "https://vkusvill.ru/goods/smes-ovoshchnaya-klassicheskiy-garnir-101868/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:11.085566+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:102212",
   "name": "Комбо-набор: Биточек сочный с пенне и Салат \"Крабовый\"",
   "retailer": "ВкусВилл",
@@ -5534,6 +5557,29 @@
   }
  },
  {
+  "product_id": "vkusvill:103071",
+  "name": "Соль пищевая каменная, 1 кг",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 5000,
+  "url": "https://vkusvill.ru/goods/sol-pishchevaya-kamennaya-103071/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:09.266903+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "salt",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:103567",
   "name": "Картофель домик \"С любовью из Беларуси\", 3 кг",
   "retailer": "ВкусВилл",
@@ -5553,6 +5599,75 @@
   "size": {
    "count": 1,
    "amount_each": 3000,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:103768",
+  "name": "Маслины Federici Гигантские без косточки 400 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 37000,
+  "url": "https://vkusvill.ru/goods/masliny-federici-gigantskie-bez-kostochki-400-g-103768/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:02.365866+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 400,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:105788",
+  "name": "Овощной микс \"Витаминное трио\", 250 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12800,
+  "url": "https://vkusvill.ru/goods/ovoshchnoy-miks-vitaminnoe-trio-105788/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:44.810923+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 250,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:108982",
+  "name": "Закусочка Дядя Ваня Икра из баклажанов на мангале 370 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 23000,
+  "url": "https://vkusvill.ru/goods/zakusochka-dyadya-vanya-ikra-iz-baklazhanov-na-mangale-370-g-108982/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:27.929278+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 370,
    "unit": "g"
   }
  },
@@ -5718,6 +5833,29 @@
   }
  },
  {
+  "product_id": "vkusvill:116670",
+  "name": "Макаронные изделия La Molisana №15 Спагетти 450 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 25000,
+  "url": "https://vkusvill.ru/goods/makaronnye-izdeliya-la-molisana-15-spagetti-450-g-116670/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:35.488679+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "spaghetti",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 450,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:117672",
   "name": "Рис \"Басмати\" отварной",
   "retailer": "ВкусВилл",
@@ -5810,6 +5948,29 @@
   }
  },
  {
+  "product_id": "vkusvill:1212",
+  "name": "Тыква",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 11800,
+  "url": "https://vkusvill.ru/goods/tykva-1212/",
+  "promotion_text": null,
+  "catalog_unit": "кг",
+  "observed_at": "2026-12-12T19:36:36.175970+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "pumpkin",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:121295",
   "name": "Грецкий орех (ядро) сушеный, микрофасовка, ВЕС",
   "retailer": "ВкусВилл",
@@ -5833,6 +5994,29 @@
   }
  },
  {
+  "product_id": "vkusvill:122384",
+  "name": "Салат Рукола, 65г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 18500,
+  "url": "https://vkusvill.ru/goods/salat-rukola-122384/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:10.421131+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "arugula",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 65,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:122390",
   "name": "Ассорти каш \"Булгур, рис, гречка\" в пакетиках",
   "retailer": "ВкусВилл",
@@ -5850,6 +6034,52 @@
   "ingredient": null,
   "stale": false,
   "size": null
+ },
+ {
+  "product_id": "vkusvill:1225",
+  "name": "Сливки 10%, 450 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 15200,
+  "url": "https://vkusvill.ru/goods/slivki-10-1225/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:19.226205+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 450,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:122752",
+  "name": "Сливки ультрапастеризованные 20%, 200 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 10600,
+  "url": "https://vkusvill.ru/goods/slivki-ultrapasterizovannye-20-122752/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:19.226205+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "cream20",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 200,
+   "unit": "ml"
+  }
  },
  {
   "product_id": "vkusvill:122780",
@@ -5875,6 +6105,75 @@
   }
  },
  {
+  "product_id": "vkusvill:123833",
+  "name": "Тунец (полосатый) Вкусные консервы кусочки нат. пауч, 100 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 18800,
+  "url": "https://vkusvill.ru/goods/tunets-polosatyy-vkusnye-konservy-kusochki-nat-pauch-123833/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:53.325315+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 100,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:123840",
+  "name": "Тунец (полосатый) Вкусные консервы филе-кусочки нат., 185 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 19800,
+  "url": "https://vkusvill.ru/goods/tunets-polosatyy-vkusnye-konservy-file-kusochki-nat-123840/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:53.325315+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 185,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:125538",
+  "name": "Тыква крупная",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 11800,
+  "url": "https://vkusvill.ru/goods/tykva-krupnaya-125538/",
+  "promotion_text": null,
+  "catalog_unit": "кг",
+  "observed_at": "2026-12-12T19:36:36.175970+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "pumpkin",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:125688",
   "name": "Лук репчатый быстрозамороженный",
   "retailer": "ВкусВилл",
@@ -5894,6 +6193,75 @@
   "size": {
    "amount_each": 250,
    "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:127403",
+  "name": "Сет закусок по-корейски: морковь со \"спаржей\", стручковая фасоль, шиитаке",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 26800,
+  "url": "https://vkusvill.ru/goods/set-zakusok-po-koreyski-morkov-so-sparzhey-127403/",
+  "promotion_text": "Новинка",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:11.085566+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 160,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:128027",
+  "name": "Бекон сырокопченый Дымов нарезка 100 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12900,
+  "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-dymov-narezka-100-g-128027/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:44.249520+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "bacon",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 100,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:1334",
+  "name": "Салат Рукола, 50 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 19800,
+  "url": "https://vkusvill.ru/goods/salat-rukola-1334/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:10.421131+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "arugula",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 50,
    "unit": "g"
   }
  },
@@ -6059,6 +6427,52 @@
   }
  },
  {
+  "product_id": "vkusvill:16073",
+  "name": "Свекла отварная",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 14600,
+  "url": "https://vkusvill.ru/goods/svekla-otvarnaya-16073/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:44.810923+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 500,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:16091",
+  "name": "Фасоль стручковая, свежезамороженная",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 15900,
+  "url": "https://vkusvill.ru/goods/fasol-struchkovaya-16091/",
+  "promotion_text": "Скидка по карте лояльности по 13.12",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:11.085566+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "green-beans",
+  "stale": false,
+  "size": {
+   "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:16306",
   "name": "Масло сливочное 82,5%, 200 г",
   "retailer": "ВкусВилл",
@@ -6078,6 +6492,52 @@
   "size": {
    "count": 1,
    "amount_each": 200,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:1698",
+  "name": "Творог мягкий 4,5%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 8800,
+  "url": "https://vkusvill.ru/goods/tvorog-myagkiy-4-1698/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:27.123296+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "soft-curd",
+  "stale": false,
+  "size": {
+   "amount_each": 120,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:17081",
+  "name": "Тыква очищенная в в/у",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 17000,
+  "url": "https://vkusvill.ru/goods/tykva-ochishchennaya-v-v-u-17081/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:36.175970+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "pumpkin",
+  "stale": false,
+  "size": {
+   "amount_each": 500,
+   "count": 1,
    "unit": "g"
   }
  },
@@ -6174,6 +6634,29 @@
   }
  },
  {
+  "product_id": "vkusvill:18778",
+  "name": "Отруби хрустящие ржано-пшеничные с травами",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 7000,
+  "url": "https://vkusvill.ru/goods/otrubi-khrustyashchie-rzhano-pshenichnye-s-travami-18778/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:17.566776+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 100,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:18941",
   "name": "Картофель мытый фасованный, 2,5 кг",
   "retailer": "ВкусВилл",
@@ -6193,6 +6676,29 @@
   "size": {
    "count": 1,
    "amount_each": 2500,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:19365",
+  "name": "Тыква Оранжевое солнце",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12500,
+  "url": "https://vkusvill.ru/goods/tykva-oranzhevoe-solntse-19365/",
+  "promotion_text": null,
+  "catalog_unit": "кг",
+  "observed_at": "2026-12-12T19:36:36.175970+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "pumpkin",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
    "unit": "g"
   }
  },
@@ -6220,6 +6726,29 @@
   }
  },
  {
+  "product_id": "vkusvill:23160",
+  "name": "Микс салатный \"Грасс\"",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 21800,
+  "url": "https://vkusvill.ru/goods/miks-salatnyy-grass-23160/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:10.421131+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 65,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:23719",
   "name": "Грибы Шампиньоны свежие, 250 г",
   "retailer": "ВкусВилл",
@@ -6239,6 +6768,29 @@
   "size": {
    "count": 1,
    "amount_each": 250,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:24010",
+  "name": "Свекла мытая",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 9800,
+  "url": "https://vkusvill.ru/goods/svekla-mytaya-24010/",
+  "promotion_text": null,
+  "catalog_unit": "кг",
+  "observed_at": "2026-12-12T19:36:44.810923+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "beet",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
    "unit": "g"
   }
  },
@@ -6312,6 +6864,52 @@
   }
  },
  {
+  "product_id": "vkusvill:273",
+  "name": "Творог детский 5%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 5200,
+  "url": "https://vkusvill.ru/goods/tvorog-detskiy-5-273/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:27.123296+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 100,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:27344",
+  "name": "Творог мягкий с клубникой однородный 4,2%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 10300,
+  "url": "https://vkusvill.ru/goods/tvorog-myagkiy-s-klubnikoy-odnorodnyy-4-27344/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:27.123296+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 150,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:27695",
   "name": "Творог 5%, 180 г",
   "retailer": "ВкусВилл",
@@ -6354,6 +6952,29 @@
   "size": {
    "amount_each": 400,
    "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:28663",
+  "name": "Суп корейский с морскими водорослями, 10 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 13700,
+  "url": "https://vkusvill.ru/goods/sup-koreyskiy-s-morskimi-vodoroslyami-28663/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:17.566776+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 10,
    "unit": "g"
   }
  },
@@ -6427,6 +7048,52 @@
   }
  },
  {
+  "product_id": "vkusvill:29850",
+  "name": "Салат Рукола, 125 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 22500,
+  "url": "https://vkusvill.ru/goods/salat-rukola-29850/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:10.421131+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "arugula",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 125,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:29853",
+  "name": "Микс салатный \"Месклам\" 125 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 29500,
+  "url": "https://vkusvill.ru/goods/miks-salatnyy-mesklam-125-g-29853/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:10.421131+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 125,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:30584",
   "name": "Грецкий орех (ядро), ВЕС",
   "retailer": "ВкусВилл",
@@ -6491,6 +7158,52 @@
   "stale": false,
   "size": {
    "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:31777",
+  "name": "Тыква кубиками Айс",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 15200,
+  "url": "https://vkusvill.ru/goods/tykva-kubikami-ays-31777/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:36.175970+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:31952",
+  "name": "Бекон сырокопченый, нарезка",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 28800,
+  "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-31952/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:44.249520+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "bacon",
+  "stale": false,
+  "size": {
+   "amount_each": 150,
    "count": 1,
    "unit": "g"
   }
@@ -6565,6 +7278,29 @@
   }
  },
  {
+  "product_id": "vkusvill:33825",
+  "name": "Фасоль Бондюэль стручковая зеленая резаная замороженная 400 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 23300,
+  "url": "https://vkusvill.ru/goods/fasol-bondyuel-struchkovaya-zelenaya-rezanaya-zamorozhennaya-400-g-33825/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:11.085566+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "green-beans",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 400,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:34306",
   "name": "Мука пшеничная Макфа 2 кг",
   "retailer": "ВкусВилл",
@@ -6634,6 +7370,52 @@
   }
  },
  {
+  "product_id": "vkusvill:35197",
+  "name": "Макаронные изделия Barilla №5 Спагетти 450 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12000,
+  "url": "https://vkusvill.ru/goods/makaronnye-izdeliya-barilla-5-spagetti-450-g-35197/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:35.488679+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "spaghetti",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 450,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:35198",
+  "name": "Макаронные изделия Barilla №1 Капеллини 450 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12000,
+  "url": "https://vkusvill.ru/goods/makaronnye-izdeliya-barilla-1-kapellini-450-g-35198/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:35.488679+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 450,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:35200",
   "name": "Макаронные изделия Barilla №73 Пенне Ригате перья 450 г",
   "retailer": "ВкусВилл",
@@ -6677,6 +7459,29 @@
    "count": 1,
    "amount_each": 400,
    "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:35881",
+  "name": "Майонез Слобода Оливковый 67% 400 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 17100,
+  "url": "https://vkusvill.ru/goods/mayonez-sloboda-olivkovyy-67-400-ml-35881/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:53.333080+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 400,
+   "unit": "ml"
   }
  },
  {
@@ -6749,6 +7554,29 @@
   }
  },
  {
+  "product_id": "vkusvill:371",
+  "name": "Вода родниковая негазированная, 500 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 4700,
+  "url": "https://vkusvill.ru/goods/voda-rodnikovaya-negazirovannaya-371/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:00.791235+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "water",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 500,
+   "unit": "ml"
+  }
+ },
+ {
   "product_id": "vkusvill:37147",
   "name": "Масло подсолнечное рафинированное",
   "retailer": "ВкусВилл",
@@ -6767,6 +7595,52 @@
   "stale": false,
   "size": {
    "amount_each": 1000,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:373",
+  "name": "Вода родниковая негазированная, 1,5 л",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 6400,
+  "url": "https://vkusvill.ru/goods/voda-rodnikovaya-negazirovannaya-373/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:00.791235+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "water",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1500,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:37483",
+  "name": "Творог мягкий высокобелковый 6%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 8500,
+  "url": "https://vkusvill.ru/goods/tvorog-myagkiy-vysokobelkovyy-6-37483/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:27.123296+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "soft-curd",
+  "stale": false,
+  "size": {
+   "amount_each": 120,
    "count": 1,
    "unit": "g"
   }
@@ -6814,6 +7688,29 @@
   "size": {
    "amount_each": 750,
    "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:38412",
+  "name": "Баклажаны тепличные Россия, 600 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 33000,
+  "url": "https://vkusvill.ru/goods/baklazhany-teplichnye-rossiya-38412/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:27.929278+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "eggplant",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 600,
    "unit": "g"
   }
  },
@@ -6933,6 +7830,121 @@
   }
  },
  {
+  "product_id": "vkusvill:43733",
+  "name": "Вода питьевая Сенежская негазированная пэт 1,5 л",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 5500,
+  "url": "https://vkusvill.ru/goods/voda-pitevaya-senezhskaya-negazirovannaya-pet-1-43733/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:00.791235+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "water",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1500,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:46022",
+  "name": "Маслины Iberica без косточки мини ж/б 300 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 25000,
+  "url": "https://vkusvill.ru/goods/masliny-iberica-bez-kostochki-mini-zh-b-300-g-46022/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:02.365866+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 300,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:46047",
+  "name": "Масло оливковое Monini Anfora рафинированное с доб. нерафинированного 1 л Италия",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 120000,
+  "url": "https://vkusvill.ru/goods/maslo-olivkovoe-monini-anfora-rafinirovannoe-s-dob-nerafinirovannogo-1-l-italiya-46047/",
+  "promotion_text": "По карте лояльности по 20.12 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:34:48.911143+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "olive-oil",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:46050",
+  "name": "Масло оливковое Monini Classico Extra Virgin нерафинированное 500 мл Италия",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 74000,
+  "url": "https://vkusvill.ru/goods/maslo-olivkovoe-monini-classico-extra-virgin-nerafinirovannoe-500-ml-italiya-46050/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:34:48.911143+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "olive-oil",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 500,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:46052",
+  "name": "Масло оливковое Monini Nettare d`Oliva Extra Virgin нерафинированное 500 мл Италия",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 68500,
+  "url": "https://vkusvill.ru/goods/maslo-olivkovoe-monini-nettare-d-oliva-extra-virgin-nerafinirovannoe-500-ml-italiya-46052/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:34:48.911143+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "olive-oil",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 500,
+   "unit": "ml"
+  }
+ },
+ {
   "product_id": "vkusvill:46157",
   "name": "Чечевица красная Мистраль колотая для супов и гарниров 450 г",
   "retailer": "ВкусВилл",
@@ -6953,6 +7965,29 @@
    "count": 1,
    "amount_each": 450,
    "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:46626",
+  "name": "Масло оливковое Filippo Berio Extra virgin нерафинированное 1 л Италия",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 125000,
+  "url": "https://vkusvill.ru/goods/maslo-olivkovoe-filippo-berio-extra-virgin-nerafinirovannoe-1-l-italiya-46626/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:34:48.911143+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "olive-oil",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "ml"
   }
  },
  {
@@ -6979,6 +8014,29 @@
   }
  },
  {
+  "product_id": "vkusvill:48589",
+  "name": "Вода минеральная \"Легенда гор Архыз\", негаз., 5 л",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 14800,
+  "url": "https://vkusvill.ru/goods/voda-mineralnaya-legenda-gor-arkhyz-48589/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:00.791235+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 5000,
+   "unit": "ml"
+  }
+ },
+ {
   "product_id": "vkusvill:488",
   "name": "Филе грудки цыпленка-бройлера",
   "retailer": "ВкусВилл",
@@ -6998,6 +8056,29 @@
   "size": {
    "count": 1,
    "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:49988",
+  "name": "Дрожжи сухие Dr. Bakers быстродействующие 7 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 6000,
+  "url": "https://vkusvill.ru/goods/drozhzhi-sukhie-dr-bakers-bystrodeystvuyushchie-7-g-49988/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:17.566776+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "yeast",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 7,
    "unit": "g"
   }
  },
@@ -7044,6 +8125,52 @@
   "size": {
    "count": 1,
    "amount_each": 50,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:53453",
+  "name": "Сливки Свитлогорье ультрапастеризованные 20% 500 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 25900,
+  "url": "https://vkusvill.ru/goods/slivki-svitlogore-ultrapasterizovannye-20-500-g-53453/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:19.226205+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 500,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:53690",
+  "name": "Макаронные изделия Barilla №5 Спагетти без глютена 400 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 39000,
+  "url": "https://vkusvill.ru/goods/makaronnye-izdeliya-barilla-5-spagetti-bez-glyutena-400-g-53690/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:35.488679+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 400,
    "unit": "g"
   }
  },
@@ -7137,6 +8264,52 @@
    "count": 1,
    "amount_each": 20,
    "unit": "pc"
+  }
+ },
+ {
+  "product_id": "vkusvill:55602",
+  "name": "Майонез Московский провансаль классический 67% 600 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 19900,
+  "url": "https://vkusvill.ru/goods/mayonez-moskovskiy-provansal-klassicheskiy-67-600-ml-55602/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:53.333080+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 600,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:55606",
+  "name": "Майонез Московский провансаль классический 67% 390 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 13700,
+  "url": "https://vkusvill.ru/goods/mayonez-moskovskiy-provansal-klassicheskiy-67-390-ml-55606/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:53.333080+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 390,
+   "unit": "ml"
   }
  },
  {
@@ -7278,6 +8451,190 @@
   }
  },
  {
+  "product_id": "vkusvill:611",
+  "name": "Свекла",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 5800,
+  "url": "https://vkusvill.ru/goods/svekla-611/",
+  "promotion_text": null,
+  "catalog_unit": "кг",
+  "observed_at": "2026-12-12T19:36:44.810923+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "beet",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:61132",
+  "name": "Овощи печеные KERAKUR на мангале 960 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 36600,
+  "url": "https://vkusvill.ru/goods/ovoshchi-pechenye-kerakur-na-mangale-960-g-61132/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:27.929278+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 960,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:61613",
+  "name": "Бекон сырокопченый Велком нарезка 200 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 27900,
+  "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-velkom-narezka-200-g-61613/",
+  "promotion_text": "По карте лояльности по 31.12 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:44.249520+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "bacon",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 200,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:62377",
+  "name": "Крем-суп гороховый \"Барбекю\"",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 10200,
+  "url": "https://vkusvill.ru/goods/krem-sup-gorokhovyy-barbekyu-62377/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:17.566776+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 50,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:62798",
+  "name": "Фарш из говядины \"Постный по стандарту ВВ\", 360 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 41500,
+  "url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-postnyy-po-standartu-vv-62798/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:01.674578+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "beef-mince",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 360,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:62804",
+  "name": "Фарш из телятины, 360 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 38200,
+  "url": "https://vkusvill.ru/goods/farsh-iz-telyatiny-62804/",
+  "promotion_text": "Скидка по карте лояльности по 13.12",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:01.674578+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 360,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:62809",
+  "name": "Фарш из говядины \"по стандарту ВкусВилл\", 360 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 38300,
+  "url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-po-standartu-vkusvill-62809/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:01.674578+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "beef-mince",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 360,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:63071",
+  "name": "Бекон сырокопченый Дымов нарезка 200 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 23900,
+  "url": "https://vkusvill.ru/goods/bekon-syrokopchenyy-dymov-narezka-200-g-63071/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:44.249520+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "bacon",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 200,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:63659",
   "name": "Сметана 20%, 200 г",
   "retailer": "ВкусВилл",
@@ -7324,6 +8681,52 @@
   }
  },
  {
+  "product_id": "vkusvill:66801",
+  "name": "Соль йодированная сорт экстра",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 8500,
+  "url": "https://vkusvill.ru/goods/sol-yodirovannaya-sort-ekstra-66801/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:09.266903+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "salt",
+  "stale": false,
+  "size": {
+   "amount_each": 500,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:67366",
+  "name": "Масло оливковое Extra Virgin, Турция",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 69000,
+  "url": "https://vkusvill.ru/goods/maslo-olivkovoe-extra-virgin-67366/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:34:48.911143+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "olive-oil",
+  "stale": false,
+  "size": {
+   "amount_each": 500,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:67632",
   "name": "Сахар-песок, 1 кг",
   "retailer": "ВкусВилл",
@@ -7343,6 +8746,29 @@
   "size": {
    "count": 1,
    "amount_each": 1000,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:68740",
+  "name": "Бекон по-испански, нарезка",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 44500,
+  "url": "https://vkusvill.ru/goods/bekon-po-ispanski-68740/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:44.249520+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 200,
+   "count": 1,
    "unit": "g"
   }
  },
@@ -7367,6 +8793,29 @@
    "count": 1,
    "amount_each": 20,
    "unit": "pc"
+  }
+ },
+ {
+  "product_id": "vkusvill:69438",
+  "name": "Тунец консерв. в масле с перцем чили, 120 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 24700,
+  "url": "https://vkusvill.ru/goods/tunets-konserv-v-masle-s-pertsem-chili-69438/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:53.325315+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 120,
+   "unit": "g"
   }
  },
  {
@@ -7416,6 +8865,52 @@
   }
  },
  {
+  "product_id": "vkusvill:70974",
+  "name": "Майонез на перепелином яйце 67%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 10200,
+  "url": "https://vkusvill.ru/goods/mayonez-na-perepelinom-yaytse-67-70974/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:53.333080+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 220,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:70975",
+  "name": "Майонез \"Оливковый\" 67%",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 10200,
+  "url": "https://vkusvill.ru/goods/mayonez-olivkovyy-67-70975/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:53.333080+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 220,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:71556",
   "name": "Мука пшеничная хлебопекарная в/с, 2 кг",
   "retailer": "ВкусВилл",
@@ -7439,6 +8934,52 @@
   }
  },
  {
+  "product_id": "vkusvill:73364",
+  "name": "Дрожжи хлебопекарные Саф-Момент сухие быстродействующие 11 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 4600,
+  "url": "https://vkusvill.ru/goods/drozhzhi-khlebopekarnye-saf-moment-sukhie-bystrodeystvuyushchie-11-g-73364/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:17.566776+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "yeast",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 11,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:74057",
+  "name": "Сливки ультрапастеризованные 20%, 490 мл",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 29000,
+  "url": "https://vkusvill.ru/goods/slivki-ultrapasterizovannye-20-74057/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:19.226205+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "cream20",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 490,
+   "unit": "ml"
+  }
+ },
+ {
   "product_id": "vkusvill:74272",
   "name": "Микс из капусты белокочанной и моркови, нарезка, 250 г",
   "retailer": "ВкусВилл",
@@ -7458,6 +8999,121 @@
   "size": {
    "count": 1,
    "amount_each": 250,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:781",
+  "name": "Макароны \"Спагетти\"",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 9000,
+  "url": "https://vkusvill.ru/goods/makarony-spagetti-781/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:35.488679+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "spaghetti",
+  "stale": false,
+  "size": {
+   "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:78365",
+  "name": "Фарш говяжий Халяль",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 44400,
+  "url": "https://vkusvill.ru/goods/farsh-govyazhiy-khalyal-78365/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:01.674578+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "beef-mince",
+  "stale": false,
+  "size": {
+   "amount_each": 400,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:79663",
+  "name": "Вода питьевая негазированная, 5 л",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 12000,
+  "url": "https://vkusvill.ru/goods/voda-pitevaya-negazirovannaya-79663/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:00.791235+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "water",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 5000,
+   "unit": "ml"
+  }
+ },
+ {
+  "product_id": "vkusvill:80457",
+  "name": "Соль пищевая копченая с паприкой,чесноком и пряностями",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 13700,
+  "url": "https://vkusvill.ru/goods/sol-pishchevaya-kopchenaya-s-paprikoy-80457/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:09.266903+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 100,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:80458",
+  "name": "Соль пищевая копченая",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 13700,
+  "url": "https://vkusvill.ru/goods/sol-pishchevaya-kopchenaya-80458/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:09.266903+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 100,
+   "count": 1,
    "unit": "g"
   }
  },
@@ -7485,6 +9141,52 @@
   }
  },
  {
+  "product_id": "vkusvill:82198",
+  "name": "Форель с овощами в масле с травами зам., 300 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 39500,
+  "url": "https://vkusvill.ru/goods/forel-s-ovoshchami-v-masle-s-travami-zam-82198/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:11.085566+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 300,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:82380",
+  "name": "Соль пищевая Валетек с пониженным содержанием натрия + калий магний йод 350 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 11200,
+  "url": "https://vkusvill.ru/goods/sol-pishchevaya-valetek-s-ponizhennym-soderzhaniem-natriya-kaliy-magniy-yod-350-g-82380/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:09.266903+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 350,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:83024",
   "name": "Филе грудки цыпленка-бройлера на зерновом откорме",
   "retailer": "ВкусВилл",
@@ -7503,6 +9205,29 @@
   "stale": false,
   "size": {
    "amount_each": 700,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:84817",
+  "name": "Салат из баклажанов и моркови по-корейски",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 21800,
+  "url": "https://vkusvill.ru/goods/salat-iz-baklazhanov-i-morkovi-po-koreyski-84817/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:27.929278+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 200,
    "count": 1,
    "unit": "g"
   }
@@ -7531,6 +9256,29 @@
   }
  },
  {
+  "product_id": "vkusvill:88540",
+  "name": "Маслины без косточки, ж/б, 280 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 20300,
+  "url": "https://vkusvill.ru/goods/masliny-bez-kostochki-88540/",
+  "promotion_text": "Скидка по карте лояльности по 16.12",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:02.365866+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 280,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:89213",
   "name": "Рис длиннозерный \"Басмати\", 500 г",
   "retailer": "ВкусВилл",
@@ -7550,6 +9298,29 @@
   "size": {
    "count": 1,
    "amount_each": 500,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:90215",
+  "name": "Маслины Federici без косточки 300 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 22000,
+  "url": "https://vkusvill.ru/goods/masliny-federici-bez-kostochki-300-g-90215/",
+  "promotion_text": "По карте лояльности по 10.01 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:02.365866+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 300,
    "unit": "g"
   }
  },
@@ -7577,6 +9348,29 @@
   }
  },
  {
+  "product_id": "vkusvill:90228",
+  "name": "Маслины Monini без косточки 300 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 20500,
+  "url": "https://vkusvill.ru/goods/masliny-monini-bez-kostochki-300-g-90228/",
+  "promotion_text": "По карте лояльности по 20.12 только онлайн",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:37:02.365866+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 300,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:92780",
   "name": "Шоколад Красный Октябрь Слава темный пористый 75 г",
   "retailer": "ВкусВилл",
@@ -7600,6 +9394,29 @@
   }
  },
  {
+  "product_id": "vkusvill:94533",
+  "name": "Тунец (скипджек) филе натуральный, 140 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 21500,
+  "url": "https://vkusvill.ru/goods/tunets-skipdzhek-file-naturalnyy-94533/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:53.325315+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 140,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:95211",
   "name": "Бомбочка для ванны \"Особенный момент\"",
   "retailer": "ВкусВилл",
@@ -7619,6 +9436,75 @@
   "size": {
    "amount_each": 155,
    "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:95526",
+  "name": "Свекла очищенная вареная нарезанная \"Соломка\"",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 13600,
+  "url": "https://vkusvill.ru/goods/svekla-ochishchennaya-varenaya-narezannaya-solomka-95526/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:44.810923+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 500,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:96675",
+  "name": "Закуска из жареных баклажанов \"Армянская\"",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 26800,
+  "url": "https://vkusvill.ru/goods/zakuska-iz-zharenykh-baklazhanov-armyanskaya-96675/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:27.929278+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "amount_each": 380,
+   "count": 1,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:96748",
+  "name": "Фарш из говядины и индейки, 360 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 38600,
+  "url": "https://vkusvill.ru/goods/farsh-iz-govyadiny-i-indeyki-96748/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:01.674578+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 360,
    "unit": "g"
   }
  },
@@ -7669,6 +9555,29 @@
   }
  },
  {
+  "product_id": "vkusvill:98015",
+  "name": "Творог мягкий высокобелковый 1,5%, 250 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 17700,
+  "url": "https://vkusvill.ru/goods/tvorog-myagkiy-vysokobelkovyy-1-98015/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:35:27.123296+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": "soft-curd",
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 250,
+   "unit": "g"
+  }
+ },
+ {
   "product_id": "vkusvill:99332",
   "name": "Сыр \"Хард Экстра\" колотый выдержка 10 мес., 150 г",
   "retailer": "ВкусВилл",
@@ -7688,6 +9597,52 @@
   "size": {
    "count": 1,
    "amount_each": 150,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:99581",
+  "name": "Тунец Dongwon 100 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 24000,
+  "url": "https://vkusvill.ru/goods/tunets-dongwon-100-g-99581/",
+  "promotion_text": null,
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:53.325315+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 100,
+   "unit": "g"
+  }
+ },
+ {
+  "product_id": "vkusvill:99667",
+  "name": "Сливки питьевые Село Зеленое стерилизованные 20% 200 г",
+  "retailer": "ВкусВилл",
+  "price_kopecks": 16900,
+  "url": "https://vkusvill.ru/goods/slivki-pitevye-selo-zelenoe-sterilizovannye-20-200-g-99667/",
+  "promotion_text": "Скидка по карте лояльности по 31.12",
+  "catalog_unit": "шт",
+  "observed_at": "2026-12-12T19:36:19.226205+00:00",
+  "catalog_availability": null,
+  "publisher": null,
+  "region": null,
+  "price_date": null,
+  "valid_from": null,
+  "valid_until": null,
+  "ingredient": null,
+  "stale": false,
+  "size": {
+   "count": 1,
+   "amount_each": 200,
    "unit": "g"
   }
  }

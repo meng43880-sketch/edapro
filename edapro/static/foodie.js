@@ -82,6 +82,7 @@
   const planned = element("section", "foodie-planned");
   async function showCurrentPlan() {
     if (!result || page.hidden) return;
+    if (!currentBasket().dinners.length) { planned.replaceChildren(); return; }
     const prices = element("div", "foodie-planned-prices");
     planned.replaceChildren(element("h2", "", "Сейчас в плане"), drawRecipes(currentBasket().dinners),
       prices, link("foodie-prices-link", "#prices", "Сравнить цены на продукты", "cart"));
@@ -255,7 +256,7 @@
       if (dinner?.source === "eda") {
         const card = element("article", "foodie-card");
         const link = button("foodie-recipe", "", () => openLibraryRecipe(dinner.id));
-        link.append(icon("recipe-book"), element("strong", "foodie-card-name", dinner.name),
+        link.append(photo(dinner.id), element("strong", "foodie-card-name", dinner.name),
           element("span", "", "Рамблер/еда · " + dinner.minutes + " мин"));
         card.append(link);
         cards.append(card);
@@ -310,7 +311,7 @@
     const calculationNote = element("p", "foodie-summary foodie-calculation", calculation.message);
     if (calculation.status !== "ok") calculationNote.classList.add("foodie-warning");
     const item = {settings, baseMenu: JSON.stringify(menu), baseProfile, status, applied: false,
-      blocked: calculation.status !== "ok"};
+      blocked: calculation.status === "over_budget"};
     item.apply = button("foodie-apply", "Применить к меню", () => applyProposal(item));
     item.menu = link("foodie-open-shopping", "#menu", "Открыть меню", "utensils");
     item.shopping = link("foodie-open-shopping", "#shopping", "Покупки", "cart");

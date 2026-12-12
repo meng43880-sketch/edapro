@@ -198,6 +198,11 @@ function renderRecommendations() {
     const duration = element("span", "recommendation-duration", `${dish.minutes} мин`);
     duration.prepend(icon("timer"));
     const cost = element("span", "dish-quote", dish.price_kopecks == null ? "Нет полной цены" : `${price(dish.price_kopecks)} отдельно`);
+    if (dish.price_kopecks == null) {
+      const c = dish.coverage;
+      cost.textContent = c?.known ? price(c.subtotal) + " за " + c.known + " из " + c.needed + " поз." : "Только список покупок";
+      if (c?.known) cost.title = c.store + " · часть продуктов без цены";
+    }
     cost.id = `dish-cost-${dish.id}`;
     const choose = button("recommendation-choice", "", () => toggleRecipe(dish.id));
     choose.dataset.choice = dish.id;
@@ -246,7 +251,7 @@ function renderSelection() {
   } else {
     const details = preview.total_kopecks == null
       ? [element("p", "selection-note", preview.message)]
-      : [element("strong", "", price(preview.total_kopecks)), element("span", "selection-demo", preview.retailer),
+      : [element("strong", "", price(preview.total_kopecks)), element("span", "selection-store", preview.retailer),
         element("span", "planner-sr", `Покупки в сети «${preview.retailer}»`)];
     if (preview.status === "over_budget") details.push(element("p", "selection-note over-budget", preview.message));
     cost.replaceChildren(...details);

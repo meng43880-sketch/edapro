@@ -276,6 +276,7 @@
   }
 
   function renderMarkets(basket) {
+    marketList.parentElement.hidden = !basket.dinners.length;
     marketList.replaceChildren(...basket.retailers.map((retailer, index) => {
       const item = make("li", "");
       const store = link("pantry-ref-market", "#shopping");

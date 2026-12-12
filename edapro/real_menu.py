@@ -4,7 +4,24 @@ from hashlib import sha256
 
 from . import showcase, model
 
-FOODS = {"Темный шоколад": ("dark-chocolate", "g"), "Грецкие орехи": ("walnuts", "g"),
+FOODS = {"Оливковое масло": ("olive-oil", "ml"),
+         "Вода": ("water", "ml"),
+         "Соль": ("salt", "g"),
+         "Сухие дрожжи": ("yeast", "g"),
+         "Мягкий творог": ("soft-curd", "g"),
+         "Спагетти": ("spaghetti", "g"),
+         "Бекон": ("bacon", "g"),
+         "Говяжий фарш": ("beef-mince", "g"),
+         "Рукола": ("arugula", "g"),
+         "Майонез": ("mayo", "g"),
+         "Баклажаны": ("eggplant", "g"),
+         "Свекла": ("beet", "g"),
+         "Сливки 20%-ные": ("cream20", "ml"),
+         "Тыква": ("pumpkin", "g"),
+         "Маслины": ("olives", "g"),
+         "Зеленая стручковая фасоль": ("green-beans", "g"),
+         "Куриная грудка": ("chicken", "g"),
+         "Темный шоколад": ("dark-chocolate", "g"), "Грецкие орехи": ("walnuts", "g"),
          "Коричневый сахар": ("brown-sugar", "g"),
          "Творог": ("curd", "g"), "Сливочное масло": ("butter", "g"),
          "Молоко": ("milk", "ml"), "Сметана": ("sour-cream", "g"),
@@ -33,9 +50,9 @@ def measure(text):
     return int(amount) if amount.denominator == 1 else float(amount), suffix
 
 
-def expand(plan, library):
-    items = {i["id"]: i for i in plan["ingredients"]}
-    recipes = list(plan["recipes"])
+def create(library):
+    items = {"eggs": dict(id="eggs", name="Яйца куриные", unit="pc", products=[])}
+    recipes = []
     sources = {}
     for name, (code, unit) in FOODS.items():
         items.setdefault(code, dict(id=code, name=name, unit=unit, products=[]))
@@ -63,11 +80,12 @@ def expand(plan, library):
                 items.setdefault(code, dict(id=code, name=name, unit=unit, products=[]))
             line = lines.setdefault(code, dict(ingredient=code, unit=unit, amount=0))
             line["amount"] += amount
-        sources[r["id"]] = dict(url=r["url"], author=r["author"], cover=r["ingredients"][0].split(", ")[0])
+        sources[r["id"]] = dict(url=r["url"], author=r["author"], image=r["image"], thumbnail=r["thumbnail"])
         recipes.append(dict(id=r["id"], name=r["name"], portions=r["portions"], tags=sorted(tags),
                             ingredients=list(lines.values()), cooking=dict(minutes=r["minutes"],
-                            steps=["Открыть оригинал рецепта"])))
-    return dict(plan, pantry=[], sources=sources, stores=showcase.STORES, ingredients=list(items.values()), recipes=recipes)
+                            steps=[], source=r["url"])))
+    slots = [{"id": f"dinner-{n}"} for n in range(1, 4)]
+    return dict(version=1, dinners=slots, pantry=[], sources=sources, stores=showcase.STORES, ingredients=list(items.values()), recipes=recipes)
 
 
 class Market:

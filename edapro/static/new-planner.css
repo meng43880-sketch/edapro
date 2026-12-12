@@ -417,7 +417,7 @@ body:is([data-view="preferences"], [data-view="recommendations"], [data-view="me
 #recommendations .selection-count { color: var(--planner-ink); font-size: clamp(16px, 4.7vw, 24px); font-weight: 800; letter-spacing: -.035em; line-height: 1.12; }
 #recommendations .selection-cost { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; margin-top: 1px; padding: 0; border: 0; color: #32594a; font-size: 12px; }
 #recommendations .selection-cost strong { color: var(--planner-ink); font-size: clamp(21px, 6vw, 31px); font-weight: 850; line-height: 1.08; }
-.selection-demo { color: #425b51; font-size: clamp(10px, 2.9vw, 14px); font-weight: 650; }
+.selection-store { color: #425b51; font-size: clamp(10px, 2.9vw, 14px); font-weight: 650; }
 #recommendations .selection-cost .selection-note { font-size: 11px; line-height: 1.2; }
 #recommendations .selection-cost .over-budget { flex-basis: 100%; }
 #recommendations .selection-panel .feedback { padding: 4px 6px; font-size: 12px; }

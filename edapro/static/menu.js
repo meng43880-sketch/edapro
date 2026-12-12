@@ -64,7 +64,8 @@ function icon(name) {
 }
 
 function productPic(id, className = "") {
-  const label = String(id ?? "").trim().toLowerCase().replaceAll("ё", "е").replaceAll(/\s+/g, " ");
+  const alias = {curd:"cottage-cheese", "soft-curd":"cottage-cheese", "brown-sugar":"sugar", "olive-oil":"oil"};
+  const label = String(alias[id] ?? id ?? "").trim().toLowerCase().replaceAll("ё", "е").replaceAll(/\s+/g, " ");
   let product = Object.hasOwn(productNames, label) ? label : productAliases.get(label);
   if (!product) {
     const words = label.split(" ");
@@ -89,16 +90,24 @@ function button(className, label, action) {
   return item;
 }
 
-function photo(recipeId) {
-  const source = plan?.sources?.[recipeId];
-  if (source) {
-    const art = productPic(source.cover, "dish-photo editorial-cover");
-    if (art.src.endsWith("ui-pantry.webp")) art.src = "/static/icon-ui-recipe-book.webp";
-    return art;
-  }
+function photo(recipeId, full = false) {
+  const source = plan.sources[recipeId];
   const image = element("img", "dish-photo");
-  image.alt = "";
-  image.src = `/static/${recipeId}.webp`;
+  image.alt = plan.recipes.find(r => r.id === recipeId)?.name ?? "";
+  image.decoding = "async";
+  image.loading = full ? "eager" : "lazy";
+  image.referrerPolicy = "no-referrer";
+  image.src = source.thumbnail;
+  image.onerror = () => {
+    image.onerror = null;
+    image.src = source.image;
+  };
+  if (full) {
+    const original = new Image();
+    original.referrerPolicy = "no-referrer";
+    original.onload = () => { image.src = original.src; };
+    original.src = source.image;
+  }
   return image;
 }
 
@@ -149,7 +158,7 @@ function showError(target, message = "") {
 function showStorageStatus(available, reset = false) {
   const note = available ? "Меню, порции и запасы сохраняются в этом браузере."
     : "Хранилище недоступно. Изменения действуют до перезагрузки.";
-  $("storage-note").textContent = reset ? `Начальное меню и запасы восстановлены. ${note}` : note;
+  $("storage-note").textContent = reset ? `План и запасы очищены. ${note}` : note;
 }
 
 function selectDefaultRetailer() {
@@ -307,13 +316,20 @@ function renderMenu() {
     }
     return card;
   });
+  calendar.hidden = !dinners.length;
+  $("empty-plan").hidden = Boolean(dinners.length);
   $("dinners").replaceChildren(...cards);
 }
 
 function renderHomePlan() {
-  const cards = currentBasket().dinners.map((dinner) => {
+  const planned = currentBasket().dinners;
+  const picks = planned.length ? planned : plan.recipes.slice(0, 4).map(r => ({...r, recipe_id:r.id}));
+  document.querySelector("#home-plan .dashboard-dishes-heading p").textContent =
+    planned.length ? "Из твоего плана питания" : "Авторские рецепты Рамблер/еды";
+  const cards = picks.map((dinner) => {
     const card = button("home-dinner", "", (event) => {
-      if (dinner.cooking) openRecipe(dinner, event.currentTarget);
+      if (!planned.length) openLibraryRecipe(dinner.recipe_id);
+      else if (dinner.cooking) openRecipe(dinner, event.currentTarget);
       else location.hash = "menu";
     });
     if (dinner.cooking) card.setAttribute("aria-haspopup", "dialog");
@@ -451,7 +467,7 @@ function openRecipe(dinner, trigger) {
   const minutes = dinner.cooking.minutes;
   $("recipe-time").dateTime = `PT${minutes}M`;
   $("recipe-time").textContent = `${minutes} мин`;
-  $("recipe-photo").replaceChildren(photo(dinner.recipe_id));
+  $("recipe-photo").replaceChildren(photo(dinner.recipe_id, true));
   const favorite = $("recipe-favorite");
   favorite.setAttribute("aria-pressed", String(favorites.has(dinner.recipe_id)));
   favorite.onclick = () => {
@@ -488,7 +504,7 @@ function openRecipe(dinner, trigger) {
         : Number(String(original.amount).replace(",", ".")) * servings / source.portions;
       const row = element("li", "recipe-ingredient");
       const image = element("span", "recipe-ingredient-art");
-      image.append(productPic(id));
+      image.append(productPic(id.startsWith("extra-") ? ingredient.name : id));
       row.append(image, element("span", "", ingredientDisplayName(ingredient)),
         element("strong", "", quantity(amount, ingredient.unit)));
       return row;
@@ -708,6 +724,11 @@ function groceryRow(retailer, item) {
   if (item.status === "unknown") copy.append(element("small", "grocery-price-missing", "Цена неизвестна"));
   label.append(checkbox, productPic(item.id.startsWith("extra-") ? item.name : item.id), copy, element("strong", "grocery-amount", quantity(amount, item.unit)));
   row.append(label);
+  for (const pack of item.packages) {
+    const source = element("a", "sku-link", pack.product_name + " · " + price(pack.cost_kopecks) + " ↗");
+    Object.assign(source, {href:pack.source, target:"_blank", rel:"noopener noreferrer"});
+    row.append(source);
+  }
   return row;
 }
 
@@ -788,6 +809,11 @@ function render() {
   const previousMarks = groceryMarks.size;
   for (const key of groceryMarks) if (!validMarks.has(key)) groceryMarks.delete(key);
   if (previousMarks !== groceryMarks.size) saveGroceryMarks();
+  const empty = !currentBasket().dinners.length;
+  $("empty-shopping").hidden = !empty;
+  document.querySelector(".shopping-hero").hidden = empty;
+  document.querySelector(".shopping-panel").hidden = empty;
+  document.querySelector(".dashboard-comparison").hidden = empty;
   renderRetailers();
   renderGrocery();
   document.dispatchEvent(new Event("edapro:menu"));
@@ -859,14 +885,26 @@ async function start() {
     const saved = menuStorage.load(plan.version);
     let storageAvailable = saved.available;
     if (saved.choices) {
+      // Keep pantry and settings when retiring the old built-in recipes.
+      const valid = new Set(plan.recipes.map(r => r.id));
+      const stock = Object.fromEntries(Object.entries(saved.choices.pantry ?? {})
+        .filter(([key]) => plan.ingredients.some(row => row.id === key)));
+      saved.choices.pantry = stock;
+      if (saved.choices.recipes) {
+        const recipes = Object.fromEntries(Object.entries(saved.choices.recipes).filter(([,id]) => valid.has(id)));
+        saved.choices = Object.keys(recipes).length
+          ? {...saved.choices, recipes, replacement:valid.has(saved.choices.replacement?.recipe_id) ? saved.choices.replacement : null}
+          : {...initialChoices, pantry:stock};
+      } else saved.choices = {...initialChoices, pantry:stock};
       try {
         result = (await request(saved.choices)).result;
         choices = saved.choices;
+        menuStorage.save(plan.version, choices);
       } catch (error) {
         if (error.status === 400) {
           storageAvailable = menuStorage.clear();
         } else {
-          showError($("feedback"), "Не удалось восстановить сохранённое меню. Показано начальное меню.");
+          showError($("feedback"), "Не удалось восстановить сохранённое меню. Выберите блюда заново.");
         }
       }
     }

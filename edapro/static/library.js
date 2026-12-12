@@ -17,6 +17,7 @@ async function openLibraryRecipe(id) {
     const row = await request(undefined, "/api/recipes/" + encodeURIComponent(id));
     if (dialog.dataset.recipe !== id) return;
     $("library-name").textContent = row.name;
+    body.append(photo(id, true));
     const source = element("a", "text-link", "Рамблер/еда ↗");
     source.href = row.url;
     source.target = "_blank";
@@ -65,8 +66,7 @@ async function openLibraryRecipe(id) {
       const copy = element("span", "");
       copy.append(element("small", "", row.category), element("strong", "", row.name),
         element("small", "", recipeFacts(row)));
-      const art = productPic(row.ingredients[0].split(",")[0]);
-      card.append(art.src.endsWith("ui-pantry.webp") ? icon("recipe-book") : art, copy, icon("arrow"));
+      card.append(photo(row.id), copy, icon("arrow"));
       return card;
     }));
   }

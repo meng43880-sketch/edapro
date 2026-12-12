@@ -42,6 +42,17 @@ def clean(value):
     return text
 
 
+def photos(html):
+    for tag in re.findall(r"<img [^>]+>", html):
+        if "Фотография рецепта" not in tag:
+            continue
+        urls = re.findall(r'https://img\d+\.rl0\.ru/[\w-]+/[\w-]+/s1\.eda\.ru/StaticContent/Photos/[\w./-]+', tag)
+        if urls:
+            return {"image": "https://" + urls[0].split("/", 5)[5],
+                    "thumbnail": urls[1] if len(urls) > 1 else urls[0]}
+    return {}
+
+
 def parse(html, path):
     match = PATH.fullmatch(path)
     if not match:
@@ -67,7 +78,7 @@ def parse(html, path):
             if isinstance(author, list):
                 author = author[0] if author else {}
             rating = item.get("aggregateRating") or {}
-            return {"id": "eda-" + match[1], "name": clean(item["name"]), "url": BASE + path,
+            return {**photos(html), "id": "eda-" + match[1], "name": clean(item["name"]), "url": BASE + path,
                     "author": author.get("name", "") if isinstance(author, dict) else str(author),
                     "category": item.get("recipeCategory", ""), "portions": portions, "minutes": minutes,
                     "ingredients": [clean(x) for x in ingredients],

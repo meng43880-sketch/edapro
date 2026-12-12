@@ -78,6 +78,9 @@ def _menu_options(plan, choices):
     elif "recipes" in choices:
         raise ValueError("для выбранных блюд укажите параметры подбора")
 
+    elif "sources" in plan:
+        dinners = {}
+
     menu = {
         **plan,
         "dinners": [
@@ -150,7 +153,7 @@ class MenuHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy", "default-src 'self'; connect-src 'self' https://text.pollinations.ai; base-uri 'none'; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' https://s1.eda.ru https://*.rl0.ru; connect-src 'self' https://text.pollinations.ai; base-uri 'none'; frame-ancestors 'none'")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
         self.wfile.write(body)
@@ -275,15 +278,21 @@ class MenuHandler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def demo_server(port=DEFAULT_PORT, *, public=False, provider: foodie.Provider | None = None):
+def app_server(port=DEFAULT_PORT, *, provider: foodie.Provider | None = None):
+    library = recipes.load(DATA.parent / "pages" / "recipes.json")
     with TemporaryDirectory(prefix="edapro-web-") as directory:
-        database_path = Path(directory) / "demo.sqlite3"
-        if not public:
-            with closing(catalog.connect(database_path)) as database:
-                catalog.import_file(database, DATA / "basket-demo.json")
+        with MenuServer(port, Path(directory) / "menu.sqlite3", real_menu.create(library), provider=provider) as server:
+            yield server
+
+
+@contextmanager
+def demo_server(port=DEFAULT_PORT, *, provider: foodie.Provider | None = None):
+    """Isolated legacy fixture for CLI regression tests."""
+    with TemporaryDirectory(prefix="edapro-web-") as directory:
+        database_path = Path(directory) / "menu.sqlite3"
+        with closing(catalog.connect(database_path)) as database:
+            catalog.import_file(database, DATA / "basket-demo.json")
         plan = basket.read_plan(DATA / "basket-plan.json")
-        if public:
-            plan = real_menu.expand(plan, recipes.load(DATA.parent / "pages" / "recipes.json"))
         with MenuServer(port, database_path, plan, provider=provider) as server:
             yield server
 
@@ -295,7 +304,7 @@ def main(argv=None):
     if not 0 <= args.port <= 65535:
         parser.error("укажите порт от 0 до 65535")
     try:
-        with demo_server(args.port, public=True) as server:
+        with app_server(args.port) as server:
             print(f"ЕдаПро открыт по адресу http://{HOST}:{server.server_port}", flush=True)
             print("Цены из открытых витрин без привязки к адресу. Для остановки нажмите Ctrl+C.", flush=True)
             server.serve_forever()

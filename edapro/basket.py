@@ -56,10 +56,14 @@ def portions(value):
 
 
 def cooking(value):
-    fields(value, ("minutes", "steps"), "приготовление")
+    fields(value, ("minutes", "steps"), "приготовление", ("source",))
     minutes = value["minutes"]
     if type(minutes) is not int or minutes < 1:
         raise ValueError("время приготовления — ожидается положительное число минут")
+    if "source" in value and value["steps"] == []:
+        if not str(value["source"]).startswith("https://eda.rambler.ru/recepty/"):
+            raise ValueError("неизвестный источник рецепта")
+        return dict(value)
     steps = [label(step, "шаг приготовления") for step in array(value["steps"], "шаги приготовления", 1, 32)]
     return {"minutes": minutes, "steps": steps}
 
@@ -122,7 +126,9 @@ def normalized_plan(plan):
         unique_put(recipes, recipe_id, recipe, "recipes")
 
     dinners = {}
-    for item in array(plan["dinners"], "dinners", 1, 30):
+    for item in array(plan["dinners"], "dinners", 0 if "sources" in plan else 1, 30):
+        if "sources" in plan and set(item) == {"id"}:
+            continue
         fields(item, ("id", "recipe", "portions"), "ужин", ("alternatives",))
         dinner_id = key(item["id"], "код ужина")
         recipe_id = key(item["recipe"], "код рецепта")

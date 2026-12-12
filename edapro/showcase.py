@@ -30,6 +30,12 @@ MATCHES = {
         "rice": "89213 65824 56124", "chicken": "488 83024 24950", "eggs": "54978 69187",
         "onion": "605", "carrot": "606 18735", "oil": "35889", "lentils": "36616 46157",
         "buckwheat": "54124 28617", "mushrooms": "15263 23719 38956", "potatoes": "18941 97355",
+        "olive-oil": "46047 46050 46052 46626 67366", "water": "371 373 43733 79663",
+        "salt": "103071 66801", "yeast": "49988 73364", "soft-curd": "1698 37483 98015",
+        "spaghetti": "116670 35197 781", "bacon": "128027 31952 61613 63071",
+        "beef-mince": "62798 62809 78365", "arugula": "122384 1334 29850",
+        "eggplant": "38412", "beet": "611 24010", "cream20": "122752 74057",
+        "pumpkin": "1212 125538 17081 19365", "green-beans": "16091 33825",
         "dark-chocolate": "92780", "walnuts": "121295 15217 30584 70711",
         "brown-sugar": "18396 32706", "tomatoes": "58067", "peas": "29706 35212", "milk": "56484",
         "butter": "16306 43701", "sour-cream": "14526 63659 143", "curd": "185 27695 58940",
@@ -38,7 +44,15 @@ MATCHES = {
 }
 SKU = {f"{store}:{code}": ingredient for store, items in MATCHES.items()
        for ingredient, codes in items.items() for code in codes.split()}
-COMPARISON_SKU = {"sc-maslo-podsolnechnoe-oleyna-1-l": "oil",
+COMPARISON_SKU = {"sc-moloko-domik-v-derevne-0-95-l": "milk",
+                  "sc-moloko-prostokvashino-0-93-l": "milk",
+                  "sc-ris-natsional-900-g": "rice", "sc-ris-uvelka-400-g": "rice",
+                  "sc-smetana-domik-v-derevne-300-g": "sour-cream",
+                  "sc-smetana-prostokvashino-300-g": "sour-cream",
+                  "sc-slivochnoe-maslo-ekomilk-180-g": "butter",
+                  "sc-voda-svyatoy-istochnik-1-5-l": "water",
+                  "sc-grudka-petelinka-450-g": "chicken",
+                  "sc-maslo-podsolnechnoe-oleyna-1-l": "oil",
                   "sc-yaytsa-s1-okskoe-10-sht": "eggs", "sc-yaytsa-s1-selo-zelenoe-10-sht": "eggs"}
 
 

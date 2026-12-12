@@ -73,7 +73,7 @@
         <article class="dashboard-slide" id="dashboard-menu-slide">
           <img class="dashboard-basket" src="/static/home-basket.webp" alt="" fetchpriority="high" width="179" height="164">
           <div class="dashboard-slide-content">
-            <h2>Выгодное меню<br>на неделю</h2>
+            <h2>Подбери меню<br>по вкусу</h2>
             <p>Блюда с учётом цен<br>в твоих магазинах</p>
             <a class="dashboard-cta" id="start-personal" href="#preferences">Собрать меню <img class="icon icon--forward" src="/static/icon-ui-back.webp" alt="" aria-hidden="true"></a>
           </div>
@@ -274,7 +274,7 @@
       <section class="week-plan" id="menu" aria-labelledby="menu-title" hidden>
         <div class="week-plan-head">
           <h1 id="menu-title" tabindex="-1">План питания</h1>
-          <p>Готовый план ужинов на неделю</p>
+          <p>Выбери до трёх блюд и укажи порции</p>
           <p class="planner-sr" id="portion-total"></p>
         </div>
         <div class="week-calendar" id="week-calendar" role="group" aria-label="Дни плана"></div>
@@ -286,6 +286,7 @@
           <img class="planner-card-art" src="/static/planner-week-art.webp" alt="">
         </div>
         <p class="plan-message" id="plan-message" role="status" hidden></p>
+        <a class="library-link" id="empty-plan" href="#recommendations" hidden>Выбрать блюда для плана →</a>
         <div class="dinner-grid" id="dinners"></div>
         <div class="planner-art-card week-shopping" id="week-shopping">
           <img class="planner-card-art" src="/static/planner-basket-art.webp" alt="">
@@ -326,6 +327,7 @@
           <h1 id="shopping-title" tabindex="-1">Список покупок</h1>
         </div>
         <a href="#prices" class="library-link market-entry"><img src="/static/icon-ui-compare.webp" alt="">Цены магазинов<span>Сравнить →</span></a>
+        <a class="library-link" id="empty-shopping" href="#recommendations" hidden>Выбрать блюда для списка покупок →</a>
         <div class="shopping-hero" aria-live="polite">
           <div class="shopping-hero-text">
             <strong id="shopping-count"></strong>

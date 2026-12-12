@@ -93,16 +93,25 @@ def recommend(database, plan, profile, where, at):
                 "message": "В каталоге нет блюд с заданными ограничениями состава и времени.",
                 "recipes": [], "selected_recipes": {}}
 
-    slots = tuple(dinners)[:MAX_DISHES]
+    slots = tuple(d["id"] for d in plan["dinners"])[:MAX_DISHES]
     codes = {product for code in eligible for ingredient in recipes[code]["amounts"]
              for product in ingredients[ingredient]["products"]}
     offers = Market() if "sources" in plan else catalog.offer_candidates(database, codes, where, at, max_age_hours=24, demo=True)
+
+    coverage = {}
 
     def price_selection(selected):
         portions = {slot: {"recipe_id": code, "portions": profile.servings}
                     for slot, code in zip(slots, selected)}
         menu, demand = basket.requirements(recipes, portions)
         report = basket.price_menu(menu, demand, ingredients, pantry, profile.retailers, offers)
+        if len(selected) == 1 and "sources" in plan:
+            def unknown(store):
+                return sum(row["status"] == "unknown" for row in store["ingredients"])
+            best = min(report["retailers"], key=lambda s: (unknown(s), s["known_subtotal_kopecks"]))
+            needed = sum(row["status"] != "covered_by_pantry" for row in best["ingredients"])
+            coverage[selected[0]] = dict(known=needed - unknown(best), needed=needed,
+                                         subtotal=best["known_subtotal_kopecks"], store=best["retailer"])
         return lowest_complete(report)
 
     singles = {code: price_selection((code,)) for code in eligible}
@@ -131,4 +140,7 @@ def recommend(database, plan, profile, where, at):
     cards = [{"id": code, "name": recipe["name"], "minutes": recipe["cooking"]["minutes"],
               "price_kopecks": singles[code][0], "reason": reason, "selected": code in selected}
              for code, recipe in eligible.items()]
+    if coverage:
+        for card in cards:
+            card["coverage"] = coverage[card["id"]]
     return {**summary, "recipes": cards, "selected_recipes": dict(zip(slots, selected))}

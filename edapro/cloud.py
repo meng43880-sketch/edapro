@@ -17,6 +17,19 @@ class Intent:
                 return empty
             if last.name == "recommend":
                 ids = tuple(last.data.get("selected_recipes", {}).values())
+                if not ids and last.data.get("status") == "no_prices":
+                    # Offer a grocery list only. Never treat missing prices as zero.
+                    budget = (self.settings.budget or ctx.profile.budget) * 100
+                    candidates = [r for r in last.data["recipes"] if r.get("coverage", {}).get("known")]
+                    candidates.sort(key=lambda r: -r["coverage"]["known"] / r["coverage"]["needed"])
+                    picks = []
+                    for recipe in candidates:
+                        if len(picks) >= (data.get("count") or ctx.max_dishes):
+                            break
+                        if recipe["coverage"]["subtotal"] <= budget:
+                            picks.append(recipe["id"])
+                            budget -= recipe["coverage"]["subtotal"]
+                    ids = tuple(picks)
                 return f.AnalyzeMenu(ids, self.settings) if ids else empty
             if last.name == "search_recipes":
                 items = last.data["items"]

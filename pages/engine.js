@@ -8,11 +8,10 @@ async function boot() {
   py.runPython(`
 import json
 from edapro import catalog, web, basket, real_menu, showcase, cloud
-path = "demo.sqlite3"
-plan = basket.read_plan(web.DATA / "basket-plan.json")
+path = "menu.sqlite3"
 offers = json.loads(offers_json)
 library = {r["id"]:r for r in json.loads(recipes_json)}
-plan = real_menu.expand(plan, library)
+plan = real_menu.create(library)
 showcase.products = lambda: offers
 def respond(endpoint, body):
     choices = json.loads(body)
