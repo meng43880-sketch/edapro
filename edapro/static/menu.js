@@ -90,6 +90,12 @@ function button(className, label, action) {
 }
 
 function photo(recipeId) {
+  const source = plan?.sources?.[recipeId];
+  if (source) {
+    const art = productPic(source.cover, "dish-photo editorial-cover");
+    if (art.src.endsWith("ui-pantry.webp")) art.src = "/static/icon-ui-recipe-book.webp";
+    return art;
+  }
   const image = element("img", "dish-photo");
   image.alt = "";
   image.src = `/static/${recipeId}.webp`;
@@ -97,10 +103,11 @@ function photo(recipeId) {
 }
 
 function quantity(amount, unit) {
+  if (unit === "по вкусу") return unit;
   const [numerator, denominator] = String(amount).replace(",", ".").split("/");
   const number = denominator && 1000 % Number(denominator) !== 0
     ? amount : numbers.format(Number(numerator) / Number(denominator ?? 1));
-  return `${number}\u00a0${units[unit]}`;
+  return `${number}\u00a0${units[unit] ?? unit}`;
 }
 
 function price(kopecks) {
@@ -145,7 +152,9 @@ function showStorageStatus(available, reset = false) {
 
 function selectDefaultRetailer() {
   const basket = currentBasket();
-  activeRetailer = basket.lowest_goods_subtotal_retailers[0] ?? basket.retailers[0].retailer;
+  const missing = retailer => retailer.ingredients.filter(item => item.status === "unknown").length;
+  const bestCoverage = basket.retailers.reduce((a,b) => missing(a) <= missing(b) ? a : b);
+  activeRetailer = basket.lowest_goods_subtotal_retailers[0] ?? bestCoverage.retailer;
 }
 
 async function update(next, errorTarget = $("feedback"), afterUpdate) {
@@ -342,7 +351,7 @@ function renderPantry() {
 
 function openPantry() {
   if (!plan || busy) return;
-  const fields = plan.ingredients.map((ingredient) => {
+  const fields = plan.ingredients.filter(i => !i.id.startsWith("extra-")).map((ingredient) => {
     const name = ingredientDisplayName(ingredient);
     const row = element("div", "pantry-field");
     row.dataset.search = `${name} ${ingredient.name}`.toLocaleLowerCase("ru").replaceAll("ё", "е");
@@ -456,7 +465,14 @@ function openRecipe(dinner, trigger) {
     }
   };
   $("recipe-serving-label").replaceChildren(icon("people"), document.createTextNode("Порции"));
-  $("recipe-steps").replaceChildren(...dinner.cooking.steps.map((step) => element("li", "", step)));
+  const origin = plan.sources?.[dinner.recipe_id];
+  if (origin) {
+    const link = element("a", "text-link", (origin.author ? origin.author + " · " : "") + "Рецепт на Рамблер/еде ↗");
+    Object.assign(link, {href:origin.url, target:"_blank", rel:"noopener noreferrer"});
+    const step = element("li", "");
+    step.append(link);
+    $("recipe-steps").replaceChildren(step);
+  } else $("recipe-steps").replaceChildren(...dinner.cooking.steps.map((step) => element("li", "", step)));
   showError(errorTarget);
 
   function renderServings() {
@@ -577,7 +593,12 @@ function renderRetailers() {
     const total = element("strong", complete ? "retailer-price" : "retailer-price is-unknown",
       complete ? price(retailer.goods_subtotal_kopecks) : "Нет полной суммы");
     copy.append(element("span", "retailer-name", retailer.retailer), total);
-    if (!complete) copy.append(element("span", "retailer-extra", `Учтено ${price(retailer.known_subtotal_kopecks)}`));
+    if (!complete) {
+      const needed = retailer.ingredients.filter(row => row.status !== "covered_by_pantry");
+      const known = needed.filter(row => row.cost_kopecks != null).length;
+      copy.append(element("span", "retailer-extra", known
+        ? `${known} из ${needed.length} · ${price(retailer.known_subtotal_kopecks)}` : "Нет цен по списку"));
+    }
     const delta = result.replacement?.goods_subtotal_delta_kopecks.find((entry) => entry.retailer === retailer.retailer);
     if (delta?.delta_kopecks != null) {
       const sign = delta.delta_kopecks > 0 ? "+" : delta.delta_kopecks < 0 ? "−" : "";
@@ -590,7 +611,7 @@ function renderRetailers() {
   });
   $("retailer-options").replaceChildren(...retailers);
   $("comparison-note").textContent = basket.retailers.length < 2 ? "" : basket.status !== "compared"
-    ? "Для сравнения нужны цены на все продукты в обеих сетях."
+    ? "Для сравнения нужны цены на все продукты хотя бы в двух сетях."
     : leaders.length > 1 ? "Суммы корзин равны." : "";
 }
 
@@ -601,6 +622,11 @@ function packagedLine(item, pack) {
     element("strong", "package-count", `${pack.count} × ${quantity(pack.amount_per_package, item.unit)}`),
     element("small", "package-name", pack.product_name),
   );
+  if (pack.source?.startsWith("https://")) {
+    const link = element("a", "text-link", "Источник ↗");
+    Object.assign(link, {href:pack.source, target:"_blank", rel:"noopener noreferrer"});
+    text.append(link);
+  }
   row.append(text, element("span", "package-cost", price(pack.cost_kopecks)));
   return row;
 }
@@ -678,7 +704,7 @@ function groceryRow(retailer, item) {
   const amount = item.purchased ?? item.to_buy;
   const copy = element("span", "grocery-product-name", name);
   if (item.status === "unknown") copy.append(element("small", "grocery-price-missing", "Цена неизвестна"));
-  label.append(checkbox, productPic(item.id), copy, element("strong", "grocery-amount", quantity(amount, item.unit)));
+  label.append(checkbox, productPic(item.id.startsWith("extra-") ? item.name : item.id), copy, element("strong", "grocery-amount", quantity(amount, item.unit)));
   row.append(label);
   return row;
 }

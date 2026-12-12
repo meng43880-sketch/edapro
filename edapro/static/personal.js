@@ -2,8 +2,8 @@
 
 const views = ["home", "preferences", "recommendations", "menu", "shopping", "pantry", "foodie", "library", "prices"];
 const workspaceViews = ["menu", "shopping", "pantry"];
-const stores = {pyaterochka: "Пятёрочка", magnit: "Магнит"};
-const defaultProfile = {stores: Object.keys(stores), budget: 700, servings: 2, exclude_ingredients: [], max_minutes: 35};
+const stores = {};
+const defaultProfile = {stores: ["magnit", "vkusvill"], budget: 700, servings: 2, exclude_ingredients: [], max_minutes: 35};
 const featuredExclusions = new Map([["eggs", "Яйца"], ["chicken", "Курица"], ["rice", "Рис"]]);
 const dishForms = {one: "блюдо", few: "блюда", many: "блюд"};
 const form = $("preferences-form");
@@ -100,6 +100,20 @@ function updatePreferenceControls() {
 }
 
 function initializePreferences() {
+  Object.assign(stores, plan.stores ?? {pyaterochka: "Пятёрочка", magnit: "Магнит"});
+  const colors = {lenta:"#164d9b", metro:"#12437c", globus:"#cb6120", ashan:"#d12f38",
+    chizhik:"#966500", perekrestok:"#0a8c45", svetofor:"#b33638", okey:"#bf262e", vkusvill:"#2b8c31"};
+  form.querySelector(".store-choices").replaceChildren(...Object.entries(stores).map(([id, name]) => {
+    const row = element("label", "store-choice");
+    const input = element("input", "");
+    Object.assign(input, {type:"checkbox", name:"stores", value:id});
+    const logo = colors[id] ? element("b", "store-initial", id === "vkusvill" ? "ВВ" : name[0]) : element("img", "");
+    if (colors[id]) logo.style.backgroundColor = colors[id];
+    else logo.src = "/static/ref-pantry-" + id + ".webp";
+    logo.setAttribute("aria-hidden", "true");
+    row.append(input, logo, element("span", "", name), element("span", "planner-status-dot"));
+    return row;
+  }));
   storedProfile();
   for (const control of form.querySelectorAll('[name="stores"]')) {
     control.checked = profile.stores.includes(control.value);
@@ -109,7 +123,7 @@ function initializePreferences() {
   $("recipe-limit").value = profile.max_minutes;
   const orderedIngredients = [
     ...[...featuredExclusions.keys()].map((id) => plan.ingredients.find((item) => item.id === id)).filter(Boolean),
-    ...plan.ingredients.filter(({id}) => !featuredExclusions.has(id)),
+    ...plan.ingredients.filter(({id}) => !id.startsWith("extra-") && !featuredExclusions.has(id)),
   ];
   const exclusions = orderedIngredients.map(({id, name}) => {
     const label = element("label", "exclude-choice");
@@ -183,7 +197,7 @@ function renderRecommendations() {
     const body = element("div", "recommendation-body");
     const duration = element("span", "recommendation-duration", `${dish.minutes} мин`);
     duration.prepend(icon("timer"));
-    const cost = element("span", "planner-sr", dish.price_kopecks == null ? "Сумма неизвестна" : `${price(dish.price_kopecks)} отдельно`);
+    const cost = element("span", "dish-quote", dish.price_kopecks == null ? "Нет полной цены" : `${price(dish.price_kopecks)} отдельно`);
     cost.id = `dish-cost-${dish.id}`;
     const choose = button("recommendation-choice", "", () => toggleRecipe(dish.id));
     choose.dataset.choice = dish.id;
@@ -223,7 +237,7 @@ function renderSelection() {
     return item;
   }));
   const cost = $("selection-cost");
-  $("apply-menu").disabled = applying || !selection.length || preview?.status !== "ok";
+  $("apply-menu").disabled = applying || !selection.length || !["ok", "no_prices"].includes(preview?.status);
   $("selection-note").hidden = !selection.length;
   if (!selection.length) {
     cost.textContent = "Выберите хотя бы одно блюдо.";
@@ -232,7 +246,7 @@ function renderSelection() {
   } else {
     const details = preview.total_kopecks == null
       ? [element("p", "selection-note", preview.message)]
-      : [element("strong", "", price(preview.total_kopecks)), element("span", "selection-demo", "Демо-цены"),
+      : [element("strong", "", price(preview.total_kopecks)), element("span", "selection-demo", preview.retailer),
         element("span", "planner-sr", `Покупки в сети «${preview.retailer}»`)];
     if (preview.status === "over_budget") details.push(element("p", "selection-note over-budget", preview.message));
     cost.replaceChildren(...details);
@@ -289,6 +303,13 @@ function commitSelection(id, servings) {
   previewSelection();
 }
 
+let libraryChoice;
+function selectFromLibrary(id) {
+  libraryChoice = id;
+  recommendationKey = null;
+  location.hash = "recommendations";
+}
+
 async function getRecommendations(force = false) {
   const key = JSON.stringify([profile, choices.pantry]);
   if (key === recommendationKey && !force) return;
@@ -306,6 +327,8 @@ async function getRecommendations(force = false) {
     const payload = await request({...profile, pantry: choices.pantry}, "/api/recommendations", controller.signal);
     if (controller.signal.aborted) return;
     recommendations = payload;
+    const requested = libraryChoice;
+    libraryChoice = null;
     if (payload.status === "no_matches") {
       showEmpty("Блюда не найдены", payload.message);
       return;
@@ -327,6 +350,13 @@ async function getRecommendations(force = false) {
       renderSelection();
     } else {
       previewSelection();
+    }
+    if (requested && eligible.includes(requested)) {
+      if (!selection.includes(requested)) toggleRecipe(requested);
+      $("selection-title").scrollIntoView({block:"center"});
+    } else if (requested) {
+      showError($("selection-error"), "Рецепт не подходит по времени или исключённым продуктам. Проверьте настройки.");
+      $("selection-error").scrollIntoView({block:"center"});
     }
   } catch (error) {
     if (controller.signal.aborted) return;
@@ -406,7 +436,7 @@ $("jump-selection").addEventListener("click", () => {
   $("selection-title").focus({preventScroll: true});
 });
 $("apply-menu").addEventListener("click", async () => {
-  if (applying || busy || preview?.status !== "ok") return;
+  if (applying || busy || !["ok", "no_prices"].includes(preview?.status)) return;
   const selected = selection;
   const appliedProfile = profile;
   applying = true;

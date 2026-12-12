@@ -6,7 +6,8 @@ from itertools import combinations
 from . import basket, catalog, model
 
 
-STORES = {"pyaterochka": "Пятёрочка", "magnit": "Магнит"}
+from .showcase import STORES
+from .real_menu import Market
 PROFILE_FIELDS = ("stores", "budget", "servings", "exclude_ingredients", "max_minutes")
 MAX_DISHES = 3
 
@@ -42,6 +43,7 @@ def eligible_recipes(recipes, profile):
         recipe["id"]: recipe
         for recipe in recipes
         if recipe.get("cooking") and recipe["cooking"]["minutes"] <= profile.max_minutes
+        and profile.excluded.isdisjoint(recipe.get("tags", ()))
         and all(item["ingredient"] not in profile.excluded for item in recipe["ingredients"])
     }
 
@@ -94,7 +96,7 @@ def recommend(database, plan, profile, where, at):
     slots = tuple(dinners)[:MAX_DISHES]
     codes = {product for code in eligible for ingredient in recipes[code]["amounts"]
              for product in ingredients[ingredient]["products"]}
-    offers = catalog.offer_candidates(database, codes, where, at, max_age_hours=24, demo=True)
+    offers = Market() if "sources" in plan else catalog.offer_candidates(database, codes, where, at, max_age_hours=24, demo=True)
 
     def price_selection(selected):
         portions = {slot: {"recipe_id": code, "portions": profile.servings}

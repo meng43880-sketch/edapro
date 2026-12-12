@@ -46,14 +46,14 @@
     if (basket.status !== "compared" || priced.length < 2) {
       total.classList.add("is-status");
       total.textContent = basket.retailers.length < 2 ? "Выбран один магазин" : "Нет полной цены";
-      caption.textContent = "По текущему списку · демо";
+      caption.textContent = "По текущему списку · по витринам";
       return;
     }
 
     const lowest = priced[0];
     const highest = priced.at(-1);
     const difference = highest.goods_subtotal_kopecks - lowest.goods_subtotal_kopecks;
-    caption.textContent = difference ? `${lowest.retailer} дешевле · демо` : "Суммы корзин равны · демо";
+    caption.textContent = difference ? `${lowest.retailer} дешевле · по витринам` : "Суммы корзин равны · по витринам";
     total.classList.remove("is-status");
     total.textContent = price(difference);
     if (difference) {

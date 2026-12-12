@@ -109,7 +109,7 @@
       <a class="dashboard-comparison" href="#shopping" aria-labelledby="dashboard-comparison-title dashboard-comparison-value">
         <div class="dashboard-comparison-copy">
           <h2 id="dashboard-comparison-title">Сравнение цен <img class="icon" src="/static/icon-ui-compare.webp" alt="" aria-hidden="true"></h2>
-          <p id="dashboard-comparison-caption">По текущему списку · демо</p>
+          <p id="dashboard-comparison-caption">По текущему списку · по витринам</p>
           <div class="dashboard-comparison-result">
             <strong id="dashboard-comparison-value">Считаем…</strong>
             <span id="dashboard-comparison-rate" hidden></span>
@@ -176,10 +176,8 @@
       <form class="preferences-panel" id="preferences-form">
         <fieldset class="store-field">
           <legend class="planner-sr">Где покупаете продукты?</legend>
-          <div class="store-choices">
-            <label class="store-choice"><input type="checkbox" name="stores" value="pyaterochka" checked><img src="/static/ref-pantry-pyaterochka.webp" alt=""><span>Пятёрочка</span><span class="planner-status-dot" aria-hidden="true"></span></label>
-            <label class="store-choice"><input type="checkbox" name="stores" value="magnit" checked><img src="/static/ref-pantry-magnit.webp" alt=""><span>Магнит</span><span class="planner-status-dot" aria-hidden="true"></span></label>
-          </div>
+          <div class="store-choices"></div>
+          <p class="market-hint">Цены есть не на все товары. Светофор — каталог без цен, О’КЕЙ — архив.</p>
         </fieldset>
         <div class="numeric-preferences">
           <div class="preference-tile planner-surface">
@@ -332,7 +330,7 @@
           <div class="shopping-hero-text">
             <strong id="shopping-count"></strong>
             <span class="shopping-total" id="shopping-total"></span>
-            <span class="price-note" title="Доставка в суммы не входит">Демо-цены</span>
+            <span class="price-note" title="Доставка в суммы не входит">Снимок витрин</span>
           </div>
           <img class="shopping-basket-art" src="/static/home-basket.webp" width="179" height="164" alt="">
         </div>
@@ -350,7 +348,7 @@
           <details class="shopping-price-details" id="shopping-price-details">
             <summary>Состав корзины и цены</summary>
             <p id="shopping-meta"></p>
-            <p>Цены демонстрационные. Доставка в суммы не входит.</p>
+            <p>Цены из открытых витрин без привязки к адресу. Доставка в суммы не входит.</p>
             <div id="shopping-packages"></div>
             <a href="#pantry">Учесть запасы</a>
           </details>

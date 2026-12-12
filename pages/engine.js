@@ -7,13 +7,12 @@ async function boot() {
   py.globals.set("recipes_json",await (await fetch("./recipes.json")).text());
   py.runPython(`
 import json
-from edapro import catalog, web, basket, showcase, cloud
+from edapro import catalog, web, basket, real_menu, showcase, cloud
 path = "demo.sqlite3"
-db = catalog.connect(path)
-catalog.import_file(db, web.DATA / "basket-demo.json")
 plan = basket.read_plan(web.DATA / "basket-plan.json")
 offers = json.loads(offers_json)
 library = {r["id"]:r for r in json.loads(recipes_json)}
+plan = real_menu.expand(plan, library)
 showcase.products = lambda: offers
 def respond(endpoint, body):
     choices = json.loads(body)
@@ -21,9 +20,10 @@ def respond(endpoint, body):
         return json.dumps(cloud.resolve(choices, path, plan, library))
     if endpoint == "/api/recommendations":
         return json.dumps(web.recommend(path, plan, choices))
+    stores = choices.pop("stores", ()) if endpoint == "/api/showcase" else ()
     result = web.calculate(path, plan, choices)
     if endpoint == "/api/showcase":
-        return json.dumps(showcase.estimate(offers, (result.get("replacement") or result)["basket"]))
+        return json.dumps(showcase.estimate(offers, (result.get("replacement") or result)["basket"], stores or choices.get("profile", {}).get("stores", ())))
     return json.dumps({"result":result})
 `);
   return py.globals.get("respond");

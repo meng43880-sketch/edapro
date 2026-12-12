@@ -10,6 +10,7 @@ from . import catalog
 from .model import checked, fields, key, label, retailer_key, scaled_integer
 
 
+MEASURES = ("ст. л.", "ч. л.", "шт.", "стак.", "пуч.", "вет.", "зуб.", "кус.", "банк.", "гол.", "стеб.", "щеп.", "по вкусу")
 UNITS = ("g", "ml", "pc")
 MAX_QUANTITY = 1_000_000
 MAX_STATES = 100_000
@@ -83,13 +84,13 @@ def amounts(values, ingredients, name, allow_zero=False):
 
 
 def normalized_plan(plan):
-    fields(plan, ("version", "ingredients", "recipes", "dinners"), "план", ("pantry",))
+    fields(plan, ("version", "ingredients", "recipes", "dinners"), "план", ("pantry", "sources", "stores"))
     if type(plan["version"]) is not int or plan["version"] != 1:
         raise ValueError("поддерживается только версия плана 1")
 
     ingredients = {}
     owners = {}
-    for item in array(plan["ingredients"], "ingredients", 1, 64):
+    for item in array(plan["ingredients"], "ingredients", 1, 512 if "sources" in plan else 64):
         fields(item, ("id", "name", "unit", "products"), "ингредиент")
         ingredient_id = key(item["id"], "код ингредиента")
         products = []
@@ -101,7 +102,7 @@ def normalized_plan(plan):
             products.append(code)
         unique_put(ingredients, ingredient_id, {
             "name": label(item["name"], "название ингредиента"),
-            "unit": checked(item["unit"], UNITS, "единица ингредиента"),
+            "unit": checked(item["unit"], UNITS + MEASURES if "sources" in plan else UNITS, "единица ингредиента"),
             "products": products,
         }, "ingredients")
     if len(owners) > 256:
@@ -109,7 +110,7 @@ def normalized_plan(plan):
 
     recipes = {}
     for item in array(plan["recipes"], "recipes", 1, 64):
-        fields(item, ("id", "name", "portions", "ingredients"), "рецепт", ("cooking",))
+        fields(item, ("id", "name", "portions", "ingredients"), "рецепт", ("cooking", "tags"))
         recipe_id = key(item["id"], "код рецепта")
         recipe = {
             "name": label(item["name"], "название рецепта"),
@@ -263,6 +264,8 @@ def price_ingredient(ingredient_id, ingredient, required, pantry, retailer, offe
     }
     if not to_buy:
         return row, 0
+    if hasattr(offers, "price"):
+        return offers.price(row, retailer), 0
     options, unknowns = retailer_options(ingredient, retailer, offers)
     row["unknowns"] = unknowns
     if not options:
@@ -299,7 +302,12 @@ def price_menu(menu, demand, ingredients, pantry, retailers, offers):
                         "goods_subtotal_kopecks": known if complete else None, "known_subtotal_kopecks": known})
     winners = []
     complete = all(item["status"] == "complete" for item in results)
-    if complete and len(results) == 1:
+    comparable = [item for item in results if item["status"] == "complete"]
+    if hasattr(offers, "price") and comparable:
+        lowest = min(item["goods_subtotal_kopecks"] for item in comparable)
+        winners = [item["retailer"] for item in comparable if item["goods_subtotal_kopecks"] == lowest]
+        status = "compared" if len(comparable) > 1 else "complete"
+    elif complete and len(results) == 1:
         status = "complete"
     elif complete:
         lowest = min(item["goods_subtotal_kopecks"] for item in results)
@@ -312,12 +320,12 @@ def price_menu(menu, demand, ingredients, pantry, retailers, offers):
 
 
 def calculate(database, plan, retailers, where, at, max_age_hours=24, demo=False, replacement=None,
-              *, include_recipe_details=False, allow_single_retailer=False):
+              *, market=None, include_recipe_details=False, allow_single_retailer=False):
     """Рассчитать исходное меню и, при наличии replacement=(dinner_id, recipe_id), замену."""
     minimum = 1 if allow_single_retailer else 2
     error = ("укажите одну или две разные торговые сети" if allow_single_retailer
              else "укажите две разные торговые сети через --retailer")
-    if not isinstance(retailers, (tuple, list)) or not minimum <= len(retailers) <= 2:
+    if not isinstance(retailers, (tuple, list)) or not minimum <= len(retailers) <= (len(plan["stores"]) if market is not None else 2):
         raise ValueError(error)
     retailers = [label(name, "сеть") for name in retailers]
     if len({retailer_key(name) for name in retailers}) != len(retailers):
@@ -337,7 +345,7 @@ def calculate(database, plan, retailers, where, at, max_age_hours=24, demo=False
         menus.append(requirements(recipes, dinners, replacement, ingredients=details))
     codes = {code for _, demand in menus for ingredient_id, needed in demand.items()
              if needed > pantry.get(ingredient_id, 0) for code in ingredients[ingredient_id]["products"]}
-    offers = catalog.offer_candidates(database, codes, where, at, max_age_hours, demo)
+    offers = market if market is not None else catalog.offer_candidates(database, codes, where, at, max_age_hours, demo)
     base = price_menu(*menus[0], ingredients, pantry, retailers, offers)
     alternative = None
     if replacement:

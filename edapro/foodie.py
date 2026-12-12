@@ -117,7 +117,7 @@ class Provider(Protocol):
         о блюдах и ценах. Ссылки attachments допустимы для GetRecipe, StorePrices и AnalyzeMenu
         текущего запроса. Для авторских рецептов сначала SearchRecipes, потом GetRecipe
         по полученному id без изменения порций. Текст FinalAnswer не публикуется напрямую.
-        StorePrices читает витрины без подтверждения наличия. У AnalyzeMenu цены демонстрационные.
+        StorePrices читает витрины без подтверждения наличия. Тип цен указан в результате AnalyzeMenu.
         """
         ...
 
@@ -238,7 +238,7 @@ class Chat:
             try:
                 decision = self.provider.respond(context, tuple(deepcopy(results)))
                 if type(decision) is FinalAnswer:
-                    return self._final(decision, results)
+                    return self._final(decision, results, public="sources" in self.plan)
             except Exception as error:
                 raise _provider_error() from error
             if type(decision) not in tools:
@@ -263,7 +263,7 @@ class Chat:
         result = self.recommend(plan, {**settings, "pantry": menu.get("pantry", {})})
         # Штатный текст подбора рассчитан на исходное число ужинов.
         return {**{key: value for key, value in result.items() if key != "message"},
-                "kind": "demo", "profile": settings}
+                "kind": "public_catalog" if "sources" in plan else "demo", "profile": settings}
 
     def _store_prices(self, query, context, menu):
         stores = context.profile.stores if query.stores is None else query.stores
@@ -338,7 +338,7 @@ class Chat:
         return {"choices": choices, "result": self.calculate(choices)}
 
     @staticmethod
-    def _final(answer, results):
+    def _final(answer, results, *, public=False):
         message = _text(answer.content, MAX_ANSWER, "ответ Фуди")
         attachment_ids = answer.attachments
         if (type(attachment_ids) is not tuple or len(attachment_ids) > len(results)
@@ -348,7 +348,7 @@ class Chat:
         # Model prose is untrusted, even if the model attached a valid catalog item.
         prompts = {"Уточните число ужинов.", "Сколько порций нужно?", "Какие продукты исключить?"}
         fallback = "В каталоге нет подходящего варианта. Уточните блюдо или ингредиенты."
-        response = {"message": message if message in prompts else fallback, "kind": "demo",
+        response = {"message": message if message in prompts else fallback, "kind": "public_catalog" if public else "demo",
                     "proposal": None, "recipes": [], "analysis": None}
         for index in attachment_ids:
             result = results[index - 1]
@@ -369,7 +369,7 @@ class Chat:
             if response["recipes"]:
                 parts.append("Рецепты из каталога")
             if response["proposal"] or response["analysis"]:
-                parts.append("Расчёт по демо-ценам")
+                parts.append("Расчёт по снимку витрин" if public else "Расчёт по демо-ценам")
             if response.get("prices"):
                 parts.append("Цены витрин без учёта адреса. Наличие не подтверждено")
                 if len(parts) == 1:

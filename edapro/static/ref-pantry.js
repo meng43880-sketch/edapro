@@ -287,7 +287,7 @@
         store.append(icon("cart"));
       }
       const covered = retailer.goods_subtotal_kopecks === 0 && retailer.status === "complete";
-      const subtotal = retailer.status === "complete" ? `${price(retailer.goods_subtotal_kopecks)} · демо` : "Часть цен неизвестна";
+      const subtotal = retailer.status === "complete" ? `${price(retailer.goods_subtotal_kopecks)} · по витринам` : "Часть цен неизвестна";
       store.append(make("strong", "", retailer.retailer), make("span", "", covered ? "Всё есть дома" : subtotal));
       store.addEventListener("click", (event) => {
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -314,7 +314,7 @@
     shoppingPlan.textContent = `Для выбранных блюд · ${countLabel(basket.dinners.length, dinnerForms)}`;
     shoppingCount.textContent = countLabel(needed, productForms);
     shoppingPrice.hidden = !needed || retailer.goods_subtotal_kopecks == null;
-    if (!shoppingPrice.hidden) shoppingPrice.textContent = `${price(retailer.goods_subtotal_kopecks)} · демо`;
+    if (!shoppingPrice.hidden) shoppingPrice.textContent = `${price(retailer.goods_subtotal_kopecks)} · по витринам`;
 
     renderLowStock(currentStock, byIngredient);
     renderInventory(currentStock);

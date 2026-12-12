@@ -30,9 +30,13 @@ async function openLibraryRecipe(id) {
       line.append(productPic(name), element("span", "", name), element("strong", "", quantityParts.join(", ")));
       list.append(line);
     }
+    if (plan?.sources?.[id]) body.append(button("text-link", "Добавить в подбор меню →", () => {
+      dialog.close();
+      selectFromLibrary(id);
+    }));
     const steps = element("ol", "");
-    for (const step of row.steps) steps.append(element("li", "", step));
-    if (!row.steps.length) {
+    for (const step of row.steps ?? []) steps.append(element("li", "", step));
+    if (!row.steps?.length) {
       source.textContent = "Открыть рецепт на Рамблер/еде ↗";
       body.append(origin, element("p", "library-meta", recipeFacts(row)), element("h3", "", "Ингредиенты"), list);
       return;

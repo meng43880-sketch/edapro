@@ -12,14 +12,14 @@ from tempfile import TemporaryDirectory
 from threading import Lock
 from urllib.parse import urlsplit
 
-from . import basket, catalog, foodie, model, personal, recipes, showcase
+from . import real_menu, basket, catalog, foodie, model, personal, recipes, showcase
 
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 DATA = Path(__file__).resolve().parents[1] / "data"
 STATIC = Path(__file__).with_name("static")
-RETAILERS = tuple(personal.STORES.values())
+RETAILERS = ("Пятёрочка", "Магнит")
 WHERE = model.context("Москва", "zone", "demo-centre", "delivery")
 AT = model.timestamp("2026-12-01T13:00:00+03:00")
 CONTENT_TYPES = {
@@ -60,7 +60,7 @@ def _menu_options(plan, choices):
         replacement = tuple(model.key(replacement[field], "код для замены")
                             for field in ("dinner_id", "recipe_id"))
 
-    retailers = RETAILERS
+    retailers = ("Магнит", "ВкусВилл") if "sources" in plan else RETAILERS
     profile = None
     eligible = {}
     if "profile" in choices:
@@ -101,8 +101,11 @@ def _validate_foodie_menu(plan, choices):
 def calculate(database_path, plan, choices):
     menu, retailers, replacement, profile, eligible = _menu_options(plan, choices)
     with closing(catalog.connect(database_path)) as database:
-        result = basket.calculate(database, menu, retailers, WHERE, AT, demo=True, replacement=replacement,
+        result = basket.calculate(database, menu, retailers, WHERE, AT, demo="sources" not in plan, replacement=replacement,
+                                  market=real_menu.Market() if "sources" in plan else None,
                                   include_recipe_details=True, allow_single_retailer=profile is not None)
+    if "sources" in plan:
+        result.update(kind="public_catalog", context={"scope": "public_catalog"}, as_of=None)
     if profile is not None:
         active = result["replacement"]["basket"] if result["replacement"] else result["basket"]
         result["personalization"] = {
@@ -122,7 +125,7 @@ class MenuServer(ThreadingHTTPServer):
         self.library_lock = Lock()
         self.library = {}
         self.library_version = None
-        self.library = recipes.load()
+        self.library = recipes.load() or recipes.load(DATA.parent / "pages" / "recipes.json")
         self.foodie = foodie.Chat(provider, plan, partial(recommend, database_path),
                                   partial(calculate, database_path, plan), partial(_validate_foodie_menu, plan),
                                   library=self.library)
@@ -132,7 +135,7 @@ class MenuServer(ThreadingHTTPServer):
         with self.library_lock:
             version = recipes.DEST.stat().st_mtime_ns if recipes.DEST.exists() else None
             if version != self.library_version:
-                self.library = recipes.load()
+                self.library = recipes.load() or recipes.load(DATA.parent / "pages" / "recipes.json")
                 self.foodie.library = self.library
                 self.library_version = version
 
@@ -257,8 +260,12 @@ class MenuHandler(BaseHTTPRequestHandler):
             return
         try:
             if path == "/api/showcase":
+                stores = choices.pop("stores", choices.get("profile", {}).get("stores", ()))
+                if stores:
+                    stores = [model.checked(code, tuple(showcase.STORES), "магазин")
+                              for code in basket.array(stores, "магазины", 1, len(showcase.STORES))]
                 menu = calculate(self.server.database_path, self.server.plan, choices)
-                self.send_json(showcase.for_menu(menu))
+                self.send_json(showcase.for_menu(menu, stores))
                 return
             result = recommend(self.server.database_path, self.server.plan, choices)
         except ValueError as error:
@@ -268,12 +275,15 @@ class MenuHandler(BaseHTTPRequestHandler):
 
 
 @contextmanager
-def demo_server(port=DEFAULT_PORT, *, provider: foodie.Provider | None = None):
+def demo_server(port=DEFAULT_PORT, *, public=False, provider: foodie.Provider | None = None):
     with TemporaryDirectory(prefix="edapro-web-") as directory:
         database_path = Path(directory) / "demo.sqlite3"
-        with closing(catalog.connect(database_path)) as database:
-            catalog.import_file(database, DATA / "basket-demo.json")
+        if not public:
+            with closing(catalog.connect(database_path)) as database:
+                catalog.import_file(database, DATA / "basket-demo.json")
         plan = basket.read_plan(DATA / "basket-plan.json")
+        if public:
+            plan = real_menu.expand(plan, recipes.load(DATA.parent / "pages" / "recipes.json"))
         with MenuServer(port, database_path, plan, provider=provider) as server:
             yield server
 
@@ -285,9 +295,9 @@ def main(argv=None):
     if not 0 <= args.port <= 65535:
         parser.error("укажите порт от 0 до 65535")
     try:
-        with demo_server(args.port) as server:
+        with demo_server(args.port, public=True) as server:
             print(f"ЕдаПро открыт по адресу http://{HOST}:{server.server_port}", flush=True)
-            print("Данные и цены демонстрационные. Для остановки нажмите Ctrl+C.", flush=True)
+            print("Цены из открытых витрин без привязки к адресу. Для остановки нажмите Ctrl+C.", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:
         return 0

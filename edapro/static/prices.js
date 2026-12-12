@@ -82,7 +82,7 @@ function marketResults(data) {
     output.textContent = "Загружаем цены…";
     if (!all && !result) return;
     try {
-      const data = all ? await request(undefined, "/api/products") : await request(choices, "/api/showcase");
+      const data = all ? await request(undefined, "/api/products") : await request({...choices, stores: profile.stores}, "/api/showcase");
       if (requestId !== id) return;
       if (all) {
         rows = data.items;
@@ -93,7 +93,7 @@ function marketResults(data) {
         filter();
       } else {
         output.replaceChildren(marketResults(data), element("p", "market-caption",
-          "Расчёт по списку с учётом запасов. Фасовки и марки различаются. Цены старше суток исключены. Условия скидок уточняйте в магазине."));
+          "Расчёт по списку с учётом запасов. Фасовки и марки различаются. Цены проверены на дату снимка. Условия скидок уточняйте в магазине."));
       }
     } catch {
       if (requestId === id) output.replaceChildren(button("text-link", "Повторить загрузку цен", refresh));

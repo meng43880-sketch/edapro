@@ -287,7 +287,7 @@
       prices.append(entry);
     }
     const report = element("section", "foodie-analysis");
-    report.append(element("h2", "", "Демо-расчёт покупок"), prices);
+    report.append(element("h2", "", "Расчёт покупок"), prices);
     results.append(report);
   }
 
@@ -303,7 +303,7 @@
     if (JSON.stringify(settings.pantry) !== JSON.stringify(menu.pantry)) return null;
     const bar = element("div", "foodie-result-bar");
     const total = Number.isFinite(calculation.total_kopecks)
-      ? "Демо-корзина ≈ " + price(calculation.total_kopecks) : "Демо-корзина · полная стоимость неизвестна";
+      ? "Корзина ≈ " + price(calculation.total_kopecks) : "Корзина · полная стоимость неизвестна";
     bar.append(element("p", "foodie-summary", total));
     const status = element("p", "foodie-summary foodie-status");
     status.setAttribute("role", "status");

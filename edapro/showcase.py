@@ -30,7 +30,10 @@ MATCHES = {
         "rice": "89213 65824 56124", "chicken": "488 83024 24950", "eggs": "54978 69187",
         "onion": "605", "carrot": "606 18735", "oil": "35889", "lentils": "36616 46157",
         "buckwheat": "54124 28617", "mushrooms": "15263 23719 38956", "potatoes": "18941 97355",
-        "tomatoes": "58067",
+        "dark-chocolate": "92780", "walnuts": "121295 15217 30584 70711",
+        "brown-sugar": "18396 32706", "tomatoes": "58067", "peas": "29706 35212", "milk": "56484",
+        "butter": "16306 43701", "sour-cream": "14526 63659 143", "curd": "185 27695 58940",
+        "flour": "34306 43204 71556", "sugar": "35192 67632",
     },
 }
 SKU = {f"{store}:{code}": ingredient for store, items in MATCHES.items()
@@ -41,7 +44,8 @@ COMPARISON_SKU = {"sc-maslo-podsolnechnoe-oleyna-1-l": "oil",
 
 def products(path=DB, now=None):
     if not path.exists():
-        return []
+        snapshot = DB.parent / "pages" / "offers.json"
+        return json.loads(snapshot.read_text(encoding="utf8")) if path == DB and snapshot.exists() else []
     now = now or datetime.now(UTC)
     today = now.astimezone(MOSCOW).date().isoformat()
     with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
