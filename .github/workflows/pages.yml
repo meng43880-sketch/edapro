@@ -1,0 +1,37 @@
+name: Publish EdaPro
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python build_pages.py
+      - run: |
+          mkdir -p dist/runtime
+          for file in pyodide.js pyodide.asm.js pyodide.asm.wasm python_stdlib.zip pyodide-lock.json sqlite3-1.0.0-cp312-cp312-pyodide_2024_0_wasm32.whl; do
+            curl -fsSL --retry 3 "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/$file" -o "dist/runtime/$file"
+          done
+          (cd dist/runtime && sha256sum -c ../../pages.sha256)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: publish

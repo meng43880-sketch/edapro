@@ -10,3 +10,4 @@ data/address-pilot.md
 .venv/
 .pytest_cache/
 *.pyc
+dist/

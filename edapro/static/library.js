@@ -32,6 +32,11 @@ async function openLibraryRecipe(id) {
     }
     const steps = element("ol", "");
     for (const step of row.steps) steps.append(element("li", "", step));
+    if (!row.steps.length) {
+      source.textContent = "Открыть рецепт на Рамблер/еде ↗";
+      body.append(origin, element("p", "library-meta", recipeFacts(row)), element("h3", "", "Ингредиенты"), list);
+      return;
+    }
     body.append(origin, element("p", "library-meta", recipeFacts(row)),
       element("h3", "", "Ингредиенты"), list, element("h3", "", "Приготовление"), steps);
   } catch {
