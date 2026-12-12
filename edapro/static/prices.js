@@ -52,7 +52,8 @@ function marketResults(data) {
     tabs.append(btn);
   }
   const complete = data.estimates.filter(s => s.total_kopecks != null);
-  show(complete.sort((a,b) => a.total_kopecks - b.total_kopecks)[0] ?? data.estimates[0]);
+  const mostItems = data.estimates.reduce((a,b) => a.missing.length <= b.missing.length ? a : b);
+  show(complete.sort((a,b) => a.total_kopecks - b.total_kopecks)[0] ?? mostItems);
   if (data.estimates.length > 2) tabs.classList.add("scroll-stores");
   return wrap;
 }

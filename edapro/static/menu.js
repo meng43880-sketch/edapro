@@ -105,8 +105,10 @@ function photo(recipeId) {
 function quantity(amount, unit) {
   if (unit === "по вкусу") return unit;
   const [numerator, denominator] = String(amount).replace(",", ".").split("/");
-  const number = denominator && 1000 % Number(denominator) !== 0
-    ? amount : numbers.format(Number(numerator) / Number(denominator ?? 1));
+  const value = Number(numerator) / Number(denominator ?? 1);
+  const rounded = numbers.format(value);
+  const number = value > 0 && value < 0.0005 ? "< 0,001"
+    : Math.abs(value - Math.round(value * 1000) / 1000) > 1e-9 ? "≈ " + rounded : rounded;
   return `${number}\u00a0${units[unit] ?? unit}`;
 }
 
@@ -167,7 +169,7 @@ async function update(next, errorTarget = $("feedback"), afterUpdate) {
     const payload = await request(next);
     choices = next;
     result = payload.result;
-    if (!currentBasket().retailers.some((entry) => entry.retailer === activeRetailer)) selectDefaultRetailer();
+    selectDefaultRetailer();
     render();
     showStorageStatus(menuStorage.save(plan.version, choices));
     afterUpdate?.();
