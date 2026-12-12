@@ -54,7 +54,15 @@
     await checkStatus();
     if (!input.disabled && !page.hidden) input.focus();
   });
-  connectionPanel.append(connectionText, recheck);
+  let cloud = false;
+  const opt = button("foodie-apply foodie-recheck", "Включить облачный ИИ", () => {
+    cloud = !cloud;
+    opt.textContent = cloud ? "Отключить ИИ" : "Включить облачный ИИ";
+    syncControls();
+    if (cloud) input.focus();
+  });
+  opt.id = "cloud-toggle";
+  connectionPanel.append(connectionText, opt, recheck);
   const mascot = element("img", "foodie-chef");
   mascot.src = "/static/foodie-chef.webp";
   mascot.alt = "";
@@ -136,12 +144,15 @@
   }
 
   function syncControls() {
-    planned.hidden = connection === "available" || !result;
-    const label = connectionLabels[checking ? "idle" : connection];
+    planned.hidden = cloud || connection === "available" || !result;
+    opt.hidden = !cloud && (checking || connection === "available");
+    opt.disabled = sending || Boolean(saving);
+    const label = cloud ? "Pollinations. Отправляется текст текущего сообщения. Не указывай личные данные."
+      : !opt.hidden ? "Тест ИИ. Сообщения получает Pollinations. Не вводи личные данные." : connectionLabels[checking ? "idle" : connection];
     if (connectionText.textContent !== label) connectionText.textContent = label;
-    recheck.hidden = connection === "available" || connection === "idle";
+    recheck.hidden = cloud || connection !== "error";
     recheck.disabled = checking;
-    input.disabled = checking || connection !== "available" || !initialized;
+    input.disabled = (!cloud && (checking || connection !== "available")) || !initialized;
     input.readOnly = sending || saving;
     input.placeholder = input.disabled
       ? (connection === "available" && !checking ? "Загружаем настройки меню…" : "Сообщения пока недоступны")
@@ -170,6 +181,10 @@
   }
 
   async function foodieRequest(action, data) {
+    if (cloud && action === "chat") {
+      action = "resolve";
+      data = {context:data, decision:await cloudDecision(data.message)};
+    }
     const options = data ? {
       method: "POST",
       headers: {"Content-Type": "application/json"},
@@ -360,7 +375,9 @@
   }
 
   function showChatError(error) {
-    if (error.code === "provider_unavailable") {
+    if (cloud) {
+      showError(activity, error.code === "quota" ? "Лимит Pollinations. Подожди минуту и повтори запрос." : "Не удалось обработать запрос. Проверь связь или уточни вопрос.");
+    } else if (error.code === "provider_unavailable") {
       connection = "unavailable";
       showError(activity, "Сообщение сохранено в поле ввода.");
     } else if (error instanceof TypeError || error instanceof SyntaxError) {

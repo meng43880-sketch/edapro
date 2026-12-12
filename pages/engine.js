@@ -4,16 +4,21 @@ async function boot() {
   await py.loadPackage("sqlite3");
   py.unpackArchive(await (await fetch("./backend.zip")).arrayBuffer(),"zip");
   py.globals.set("offers_json",await (await fetch("./offers.json")).text());
+  py.globals.set("recipes_json",await (await fetch("./recipes.json")).text());
   py.runPython(`
 import json
-from edapro import catalog, web, basket, showcase
+from edapro import catalog, web, basket, showcase, cloud
 path = "demo.sqlite3"
 db = catalog.connect(path)
 catalog.import_file(db, web.DATA / "basket-demo.json")
 plan = basket.read_plan(web.DATA / "basket-plan.json")
 offers = json.loads(offers_json)
+library = {r["id"]:r for r in json.loads(recipes_json)}
+showcase.products = lambda: offers
 def respond(endpoint, body):
     choices = json.loads(body)
+    if endpoint == "/api/foodie/resolve":
+        return json.dumps(cloud.resolve(choices, path, plan, library))
     if endpoint == "/api/recommendations":
         return json.dumps(web.recommend(path, plan, choices))
     result = web.calculate(path, plan, choices)

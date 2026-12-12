@@ -170,9 +170,9 @@ class MenuHandler(BaseHTTPRequestHandler):
     def send_foodie_error(self, error):
         self.send_json({"error": str(error), "code": error.code}, error.status)
 
-    def send_foodie_chat(self):
+    def send_foodie_chat(self, cloud=False):
         self.server.refresh_library()
-        if not self.server.foodie.available:
+        if not cloud and not self.server.foodie.available:
             self.send_foodie_error(foodie.provider_unavailable())
             return
         if self.headers.get_content_type() != "application/json":
@@ -190,7 +190,14 @@ class MenuHandler(BaseHTTPRequestHandler):
                            HTTPStatus.BAD_REQUEST)
             return
         try:
-            result = self.server.foodie.respond(payload)
+            if cloud:
+                from .cloud import resolve
+                result = resolve(payload, self.server.database_path, self.server.plan, self.server.library)
+            else:
+                result = self.server.foodie.respond(payload)
+        except ValueError:
+            self.send_json({"error": "Некорректный запрос"}, HTTPStatus.BAD_REQUEST)
+            return
         except foodie.ChatError as error:
             self.send_foodie_error(error)
             return
@@ -228,8 +235,8 @@ class MenuHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
-        if path == "/api/foodie/chat":
-            self.send_foodie_chat()
+        if path in ("/api/foodie/chat", "/api/foodie/resolve"):
+            self.send_foodie_chat(path.endswith("/resolve"))
             return
         if path not in ("/api/menu", "/api/recommendations", "/api/showcase"):
             self.send_json({"error": "Страница не найдена."}, HTTPStatus.NOT_FOUND)
