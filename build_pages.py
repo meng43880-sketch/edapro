@@ -1,4 +1,6 @@
 import json
+import hashlib
+import re
 import shutil
 from pathlib import Path
 from zipfile import ZipFile
@@ -24,5 +26,18 @@ html = (out/"static/index.html").read_text(encoding="utf8").replace("/static/","
 html = html.replace("<title>", '<link rel="icon" href="./static/icon-ui-chef-hat.webp"><script src="./bridge.js" defer></script><title>')
 html = html.replace("Цены витрин без привязки к адресу.", "Снимок витрин от 12 декабря 2026 года без привязки к адресу. Онлайн-обновление отключено.")
 html = html.replace("Авторские рецепты в исходных порциях.", "Шаги приготовления доступны по ссылке на оригинал.")
+# Update the entire browser dependency chain when a release changes.
+digest = hashlib.sha256()
+for asset in sorted(out.rglob("*")):
+    if asset.is_file() and "runtime" not in asset.parts and asset.name != "index.html":
+        digest.update(asset.read_bytes())
+version = digest.hexdigest()[:14]
+for name in ("bridge.js", "engine.js"):
+    path = out/name
+    script = path.read_text(encoding="utf8")
+    for resource in ("engine.js", "backend.zip", "initial.json", "offers.json", "recipes.json"):
+        script = script.replace(resource, resource + "?v=" + version)
+    path.write_text(script, encoding="utf8")
+html = re.sub(r'(?:src|href)="[^"]+\.(?:js|css)"', lambda m: m[0][:-1] + "?v=" + version + '"', html)
 (out/"index.html").write_text(html, encoding="utf8")
 (out/"static/index.html").unlink()

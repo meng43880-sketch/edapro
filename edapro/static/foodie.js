@@ -11,7 +11,7 @@
   const connectionLabels = {
     idle: "Проверяем подключение Фуди…",
     available: "Спроси Фуди о блюдах, меню или продуктах.",
-    unavailable: "Модель Фуди пока не подключена",
+    unavailable: "Для начала включи облачный ИИ",
     error: "Не удалось проверить подключение Фуди",
   };
 
@@ -148,7 +148,7 @@
     opt.hidden = !cloud && (checking || connection === "available");
     opt.disabled = sending || Boolean(saving);
     const label = cloud ? "Pollinations. Отправляется текст текущего сообщения. Не указывай личные данные."
-      : !opt.hidden ? "Тест ИИ. Сообщения получает Pollinations. Не вводи личные данные." : connectionLabels[checking ? "idle" : connection];
+      : !opt.hidden ? "Включи ИИ, чтобы подобрать блюда или узнать цены. Текст запроса получит Pollinations. Не вводи личные данные." : connectionLabels[checking ? "idle" : connection];
     if (connectionText.textContent !== label) connectionText.textContent = label;
     recheck.hidden = cloud || connection !== "error";
     recheck.disabled = checking;
